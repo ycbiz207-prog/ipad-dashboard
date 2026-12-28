@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="책상 대시보드">
+<title>아이패드 에어1 실시간 대시보드</title>
+<style>
+  :root {
+    --bg: #101114;
+    --card: #1B1D22;
+    --fill: #272A31;
+    --text: #F4F5F7;
+    --quiet: #A6ACB8;
+    --faint: #6F7582;
+    --accent: #5EA2FF;
+    --good: #4ADE80;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --btn-bg: #272A31;
+    --btn-text: #F4F5F7;
+    --key-bg: #F4F5F7;
+    --key-text: #111214;
+  }
+
+  body.theme-night {
+    --bg: #050506;
+    --card: #0E0F12;
+    --fill: #16181D;
+    --text: #C8A286;
+    --quiet: #8F7664;
+    --faint: #5C4C42;
+    --accent: #D18A5A;
+    --good: #7E9F72;
+    --amber: #C49354;
+    --red: #B8655B;
+    --btn-bg: #16181D;
+    --btn-text: #C8A286;
+    --key-bg: #C8A286;
+    --key-text: #050506;
+  }
+
+  body.theme-light {
+    --bg: #F4F5F7;
+    --card: #FFFFFF;
+    --fill: #EEF0F3;
+    --text: #111214;
+    --quiet: #5C626E;
+    --faint: #8E95A2;
+    --accent: #2563EB;
+    --good: #15803D;
+    --amber: #B45309;
+    --red: #DC2626;
+    --btn-bg: #EEF0F3;
+    --btn-text: #111214;
+    --key-bg: #111214;
+    --key-text: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    min-height: 100vh;
+    padding: 16px 18px 28px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .topbar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-bottom: 6px;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-right: 12px;
+  }
+
+  .net-badge {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    font-size: 12px;
+    color: var(--quiet);
+    background: var(--card);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--amber);
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .status-dot.online {
+    background: var(--good);
+  }
+
+  .status-dot.syncing {
+    background: var(--accent);
+  }
+
+  .toolbar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 40px;
+    line-height: 40px;
+    margin-left: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .pill-btn:active {
+    opacity: 0.78;
+    -webkit-transform: scale(0.97);
+    transform: scale(0.97);
+  }
+
+  .pill-btn.active {
+    background: var(--key-bg);
+    color: var(--key-text);
+  }
+
+  /* Top 2-column row: Clock + Weather */
+  .top-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+
+  .col {
+    width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+
+  @media (min-width: 760px) {
+    .col-clock {
+      width: 52%;
+    }
+    .col-weather {
+      width: 48%;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+
+  .col .card {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+  }
+
+  .card-head {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  /* Hero clock */
+  .clock-card {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 26px 26px 22px;
+  }
+
+  .clock-ampm {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-right: 10px;
+  }
+
+  .clock-digits {
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clock-sec {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 960px) {
+    .clock-digits { font-size: 100px; }
+    .clock-sec { font-size: 38px; }
+  }
+
+  @media (max-width: 480px) {
+    .clock-digits { font-size: 58px; }
+    .clock-sec { font-size: 24px; }
+  }
+
+  .clock-date-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-top: 16px;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .clock-date {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .clock-sun {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 4px;
+  }
+
+  .year-bar-wrap {
+    margin-top: 18px;
+  }
+
+  .year-bar-label {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 6px;
+  }
+
+  .year-bar-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--fill);
+    overflow: hidden;
+  }
+
+  .year-bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    width: 99%;
+  }
+
+  /* Weather */
+  .weather-main {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .weather-temp-wrap {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+  }
+
+  .weather-temp {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-right: 12px;
+  }
+
+  .weather-cond {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .weather-feels {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 4px;
+  }
+
+  .aq-badges {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .aq-badge {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+    text-align: center;
+    min-width: 78px;
+  }
+
+  .aq-badge-label {
+    color: var(--quiet);
+    font-size: 11px;
+  }
+
+  .aq-badge-val {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .aq-good { color: var(--good); }
+  .aq-mod { color: var(--accent); }
+  .aq-bad { color: var(--amber); }
+  .aq-vbad { color: var(--red); }
+
+  .hours-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: -3px;
+    margin-right: -3px;
+    margin-bottom: 10px;
+  }
+
+  .hour-cell {
+    -webkit-flex: 1 1 0;
+    flex: 1 1 0;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 8px 4px;
+    margin: 0 3px;
+    text-align: center;
+  }
+
+  .hour-time { font-size: 11px; color: var(--quiet); }
+  .hour-cond { font-size: 11px; color: var(--text); margin: 4px 0; white-space: nowrap; }
+  .hour-temp { font-size: 15px; font-weight: 700; }
+
+  .days-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: -3px;
+    margin-right: -3px;
+  }
+
+  .day-cell {
+    -webkit-flex: 1 1 0;
+    flex: 1 1 0;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin: 0 3px;
+    font-size: 12px;
+  }
+
+  .day-name { font-weight: 700; color: var(--text); }
+  .day-info { color: var(--quiet); margin-top: 2px; font-size: 12px; }
+
+  .attribution {
+    font-size: 11px;
+    color: var(--faint);
+    margin-top: 10px;
+  }
+
+  .attribution a { color: var(--quiet); text-decoration: none; }
+
+  /* Breaking News */
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 5px;
+    background: var(--red);
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  .news-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-left: -6px;
+    margin-right: -6px;
+  }
+
+  .news-col {
+    width: 100%;
+    padding-left: 6px;
+    padding-right: 6px;
+    margin-bottom: 10px;
+  }
+
+  @media (min-width: 760px) {
+    .news-col { width: 50%; }
+  }
+
+  .news-item {
+    display: block;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 13px 15px;
+    text-decoration: none;
+    color: var(--text);
+    height: 100%;
+  }
+
+  .news-item:active {
+    opacity: 0.78;
+    -webkit-transform: scale(0.99);
+    transform: scale(0.99);
+  }
+
+  .news-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .news-meta.hot { color: var(--red); }
+
+  .news-headline {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .news-src {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 6px;
+  }
+
+  /* Focus mode */
+  .focus-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--bg);
+    z-index: 999;
+    text-align: center;
+    padding: 20px;
+  }
+
+  body.is-focus .focus-overlay {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+
+  .focus-inner {
+    -webkit-transition: -webkit-transform 0.6s ease;
+    transition: transform 0.6s ease;
+  }
+
+  .focus-time {
+    font-size: 148px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .focus-date {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-top: 16px;
+  }
+
+  .focus-weather {
+    font-size: 22px;
+    color: var(--quiet);
+    margin-top: 12px;
+  }
+
+  .focus-hint {
+    position: fixed;
+    bottom: 24px; left: 0; right: 0;
+    font-size: 13px;
+    color: var(--faint);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .focus-time { font-size: 86px; }
+    .focus-date { font-size: 20px; }
+  }
+
+  .foot-tip {
+    font-size: 12px;
+    color: var(--faint);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-title">책상 대시보드</div>
+      <div class="net-badge"><span class="status-dot" id="netDot"></span><span id="netText">테더링 연결 대기 중</span></div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="pill-btn" id="btnRefresh">지금 갱신</button>
+      <button type="button" class="pill-btn active" id="btnSeconds">초 표시</button>
+      <button type="button" class="pill-btn" id="btnFocus">시계 집중</button>
+      <button type="button" class="pill-btn" id="btnTheme">다크</button>
+    </div>
+  </div>
+
+  <!-- Row 1: Clock & Weather -->
+  <div class="top-grid">
+    <div class="col col-clock">
+      <div class="card clock-card">
+        <div>
+          <span class="clock-ampm" id="clockAmpm">오전</span><span class="clock-digits" id="clockTime">11:25</span><span class="clock-sec" id="clockSec">00</span>
+        </div>
+        <div class="clock-date-row">
+          <div class="clock-date" id="clockDate">2026년 12월 28일 월요일</div>
+          <div class="clock-sun" id="clockSun">일출 07:45 · 일몰 17:22</div>
+        </div>
+        <div class="year-bar-wrap">
+          <div class="year-bar-label">
+            <span id="yearLabel">2026년 진행률</span>
+            <span id="yearPct">99%</span>
+          </div>
+          <div class="year-bar-track">
+            <div class="year-bar-fill" id="yearFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col col-weather">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">안산시 날씨 · 대기</div>
+          <div class="card-sub" id="weatherSub">최저 -2° / 최고 3° · 강수 74%</div>
+        </div>
+        <div class="weather-main">
+          <div class="weather-temp-wrap">
+            <div class="weather-temp" id="weatherTemp">1°</div>
+            <div>
+              <div class="weather-cond" id="weatherCond">대체로 흐림</div>
+              <div class="weather-feels" id="weatherFeels">체감 0° · 습도 50% · 바람 9km/h</div>
+            </div>
+          </div>
+          <div class="aq-badges">
+            <div class="aq-badge">
+              <div class="aq-badge-label">PM10</div>
+              <div class="aq-badge-val aq-good" id="aqPm10">22 좋음</div>
+            </div>
+            <div class="aq-badge">
+              <div class="aq-badge-label">PM2.5</div>
+              <div class="aq-badge-val aq-good" id="aqPm25">6 좋음</div>
+            </div>
+          </div>
+        </div>
+        <div class="hours-row" id="hoursRow">
+          <div class="hour-cell"><div class="hour-time">12시</div><div class="hour-cond">맑음</div><div class="hour-temp">2°</div></div>
+          <div class="hour-cell"><div class="hour-time">14시</div><div class="hour-cond">맑음</div><div class="hour-temp">3°</div></div>
+          <div class="hour-cell"><div class="hour-time">16시</div><div class="hour-cond">맑음</div><div class="hour-temp">2°</div></div>
+          <div class="hour-cell"><div class="hour-time">18시</div><div class="hour-cond">흐림</div><div class="hour-temp">0°</div></div>
+          <div class="hour-cell"><div class="hour-time">20시</div><div class="hour-cond">구름</div><div class="hour-temp">0°</div></div>
+          <div class="hour-cell"><div class="hour-time">22시</div><div class="hour-cond">구름</div><div class="hour-temp">-1°</div></div>
+        </div>
+        <div class="days-row" id="daysRow">
+          <div class="day-cell"><div class="day-name">내일 (화)</div><div class="day-info">맑음 · -5° / 2°</div></div>
+          <div class="day-cell"><div class="day-name">수요일</div><div class="day-info">흐림 · -5° / 3°</div></div>
+          <div class="day-cell"><div class="day-name">목요일</div><div class="day-info">비·눈 87% · -3° / 3°</div></div>
+        </div>
+        <div class="attribution" id="weatherAttr">
+          실시간: <a href="https://open-meteo.com/">Open-Meteo</a> · 초기값: 12-28 11:21
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Breaking News -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="live-dot"></span>뉴스속보</div>
+      <div class="card-sub" id="newsSub">연합뉴스 · 2분마다 자동 갱신</div>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228037000002"><div class="news-meta hot">속보</div><div class="news-headline">대규모 공연 앞두고 숙박 예약 일방 취소하면 요금 2배 배상…고속열차 2시간 지연 시 전액 배상</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228044600002"><div class="news-meta">뉴스</div><div class="news-headline">한은·예보 등 6개 기관 노조, 오는 31일 공공기관 지방 이전 반대 공동집회 개최</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228008700071"><div class="news-meta hot">속보</div><div class="news-headline">트럼프 "대중 반도체 수출통제법 서명하지 않겠다…거부권 없이 발효는 허용"</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228020000003"><div class="news-meta">뉴스</div><div class="news-headline">고가주택 보유세 부담 우려…서울 아파트 임대차 시장서 월세 물건 증가 가파르다</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261227028200003"><div class="news-meta">뉴스</div><div class="news-headline">연말특수 실종…국내 600대 기업 내년 1월 경기전망지수(BSI) 95.9, 우려 우세</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261224146500002"><div class="news-meta">뉴스</div><div class="news-headline">가상자산 거래소 4곳에 해킹 협박 8건…금감원 긴급 보고체계·핫라인 구축</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228011551001"><div class="news-meta">뉴스</div><div class="news-headline">이 대통령 "국민의힘, 독재 말하기 전 불법계엄 반성해야"…공공기관 이전 공방 격화</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
+      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228006800099"><div class="news-meta">뉴스</div><div class="news-headline">이스라엘 중앙은행 총재 내년 3월 조기 사임 의사…새 정권 출범 한 달 만</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
+    </div>
+  </div>
+
+  <div class="foot-tip">
+    테더링이 연결되면 즉시 갱신되고, 이후 뉴스는 2분·날씨는 10분마다 자동 새로고침됩니다. 오프라인이면 10초마다 연결을 다시 확인합니다. (사파리 공유 → '홈 화면에 추가' · 자동 잠금 '안 함' 권장)
+  </div>
+</div>
+
+<!-- Focus Mode Overlay -->
+<div class="focus-overlay" id="focusOverlay">
+  <div class="focus-inner" id="focusInner">
+    <div class="focus-time" id="focusTime">11:25</div>
+    <div class="focus-date" id="focusDate">2026년 12월 28일 월요일</div>
+    <div class="focus-weather" id="focusWeather">안산 1° · 대체로 흐림 · PM10 22</div>
+  </div>
+  <div class="focus-hint">아무 곳이나 터치하면 대시보드로 돌아갑니다</div>
+</div>
+
+<script>
+(function() {
+  var WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var WEEKDAY_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
+  var THEMES = ['dark', 'night', 'light'];
+  var THEME_LABELS = { dark: '다크', night: '야간', light: '라이트' };
+
+  var ANSAN_LAT = 37.3219;
+  var ANSAN_LON = 126.8309;
+  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=' + ANSAN_LAT + '&longitude=' + ANSAN_LON +
+    '&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m' +
+    '&hourly=temperature_2m,weather_code,precipitation_probability' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max' +
+    '&timezone=Asia%2FSeoul&forecast_days=4';
+  var AQ_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + ANSAN_LAT + '&longitude=' + ANSAN_LON +
+    '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  var NEWS_YNA_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.yna.co.kr/rss/news.xml');
+  var NEWS_GOOGLE_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');
+
+  var lastWeatherOk = false;
+  var lastNewsOk = false;
+  var lastSyncTime = null;
+  var focusTempText = '안산 1° · 대체로 흐림';
+  var focusAqText = 'PM10 22';
+  var retryTimer = null;
+  var syncingCount = 0;
+
+  function lsGet(k, fallback) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v === null ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function timeHMS(d) {
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function timeHM(d) {
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function wmoText(code) {
+    if (code === 0) return '맑음';
+    if (code === 1) return '대체로 맑음';
+    if (code === 2) return '구름 조금';
+    if (code === 3) return '흐림';
+    if (code === 45 || code === 48) return '안개';
+    if (code >= 51 && code <= 57) return '이슬비';
+    if (code >= 61 && code <= 67) return '비';
+    if (code >= 71 && code <= 77) return '눈';
+    if (code >= 80 && code <= 82) return '소나기';
+    if (code === 85 || code === 86) return '눈 소나기';
+    if (code >= 95) return '뇌우';
+    return '흐림';
+  }
+
+  function pm10Grade(val) {
+    if (val <= 30) return { label: '좋음', cls: 'aq-good' };
+    if (val <= 80) return { label: '보통', cls: 'aq-mod' };
+    if (val <= 150) return { label: '나쁨', cls: 'aq-bad' };
+    return { label: '매우나쁨', cls: 'aq-vbad' };
+  }
+
+  function pm25Grade(val) {
+    if (val <= 15) return { label: '좋음', cls: 'aq-good' };
+    if (val <= 35) return { label: '보통', cls: 'aq-mod' };
+    if (val <= 75) return { label: '나쁨', cls: 'aq-bad' };
+    return { label: '매우나쁨', cls: 'aq-vbad' };
+  }
+
+  function updateFocusWeather() {
+    var el = document.getElementById('focusWeather');
+    if (el) el.textContent = focusTempText + ' · ' + focusAqText;
+  }
+
+  function setNetStatus(mode, msg) {
+    var dot = document.getElementById('netDot');
+    var txt = document.getElementById('netText');
+    dot.className = 'status-dot' + (mode === 'online' ? ' online' : (mode === 'syncing' ? ' syncing' : ''));
+    txt.textContent = msg;
+  }
+
+  function xhrGetJson(url, onOk, onErr) {
+    var xhr = new XMLHttpRequest();
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    xhr.open('GET', url + sep + '_t=' + Date.now(), true);
+    xhr.timeout = 8000;
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          onOk(data);
+        } catch (e) {
+          onErr();
+        }
+      } else {
+        onErr();
+      }
+    };
+    xhr.onerror = function() { onErr(); };
+    xhr.ontimeout = function() { onErr(); };
+    try { xhr.send(); } catch (e) { onErr(); }
+  }
+
+  /* Theme */
+  var currentTheme = lsGet('ipad_dash_theme', 'dark');
+  function applyTheme(t) {
+    currentTheme = t;
+    document.body.className = document.body.className.replace(/\btheme-\w+\b/g, '').trim();
+    if (t === 'night') document.body.className = (document.body.className + ' theme-night').trim();
+    else if (t === 'light') document.body.className = (document.body.className + ' theme-light').trim();
+    document.getElementById('btnTheme').textContent = THEME_LABELS[t] || '다크';
+  }
+  applyTheme(currentTheme);
+  document.getElementById('btnTheme').onclick = function() {
+    var next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+    applyTheme(next);
+    lsSet('ipad_dash_theme', next);
+  };
+
+  /* Seconds toggle */
+  var showSeconds = lsGet('ipad_dash_sec', '1') !== '0';
+  function applySecondsUI() {
+    document.getElementById('clockSec').style.display = showSeconds ? 'inline' : 'none';
+    document.getElementById('btnSeconds').className = showSeconds ? 'pill-btn active' : 'pill-btn';
+  }
+  applySecondsUI();
+  document.getElementById('btnSeconds').onclick = function() {
+    showSeconds = !showSeconds;
+    lsSet('ipad_dash_sec', showSeconds ? '1' : '0');
+    applySecondsUI();
+  };
+
+  /* Focus mode */
+  var focusActive = false;
+  var shiftStep = 0;
+  function setFocus(on) {
+    focusActive = on;
+    var cls = document.body.className.replace(/\bis-focus\b/g, '').trim();
+    document.body.className = on ? (cls + ' is-focus').trim() : cls;
+  }
+  document.getElementById('btnFocus').onclick = function() { setFocus(true); };
+  document.getElementById('focusOverlay').onclick = function() { setFocus(false); };
+
+  /* Clock */
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    var dateStr = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WEEKDAYS[now.getDay()];
+
+    document.getElementById('clockAmpm').textContent = h >= 12 ? '오후' : '오전';
+    document.getElementById('clockTime').textContent = pad2(h12) + ':' + pad2(m);
+    document.getElementById('clockSec').textContent = pad2(s);
+    document.getElementById('clockDate').textContent = dateStr;
+    document.getElementById('focusTime').textContent = pad2(h) + ':' + pad2(m);
+    document.getElementById('focusDate').textContent = dateStr;
+
+    var start = new Date(now.getFullYear(), 0, 1);
+    var end = new Date(now.getFullYear() + 1, 0, 1);
+    var pct = Math.floor(((now - start) / (end - start)) * 100);
+    if (pct < 0) pct = 0; if (pct > 100) pct = 100;
+    document.getElementById('yearLabel').textContent = now.getFullYear() + '년 진행률';
+    document.getElementById('yearPct').textContent = pct + '%';
+    document.getElementById('yearFill').style.width = pct + '%';
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  setInterval(function() {
+    if (!focusActive) return;
+    shiftStep = (shiftStep + 1) % 4;
+    var dx = (shiftStep === 1 || shiftStep === 2) ? 2 : -2;
+    var dy = (shiftStep === 2 || shiftStep === 3) ? 2 : -2;
+    var inner = document.getElementById('focusInner');
+    inner.style.webkitTransform = 'translate(' + dx + 'px,' + dy + 'px)';
+    inner.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  }, 600000);
+
+  /* Render Weather */
+  function renderWeather(data) {
+    if (!data || !data.current) return;
+    var c = data.current;
+    var temp = Math.round(c.temperature_2m);
+    var feels = Math.round(c.apparent_temperature);
+    var hum = Math.round(c.relative_humidity_2m);
+    var wind = Math.round(c.wind_speed_10m);
+    var cond = wmoText(c.weather_code);
+
+    document.getElementById('weatherTemp').textContent = temp + '°';
+    document.getElementById('weatherCond').textContent = cond;
+    document.getElementById('weatherFeels').textContent = '체감 ' + feels + '° · 습도 ' + hum + '% · 바람 ' + wind + 'km/h';
+    focusTempText = '안산 ' + temp + '° · ' + cond;
+    updateFocusWeather();
+
+    if (data.daily && data.daily.temperature_2m_min && data.daily.temperature_2m_max) {
+      var low0 = Math.round(data.daily.temperature_2m_min[0]);
+      var high0 = Math.round(data.daily.temperature_2m_max[0]);
+      var pop0 = (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[0] !== undefined)
+        ? data.daily.precipitation_probability_max[0] : 0;
+      document.getElementById('weatherSub').textContent = '최저 ' + low0 + '° / 최고 ' + high0 + '° · 강수 ' + pop0 + '%';
+
+      if (data.daily.sunrise && data.daily.sunset) {
+        var sr = String(data.daily.sunrise[0]).slice(11, 16);
+        var ss = String(data.daily.sunset[0]).slice(11, 16);
+        if (sr && ss) document.getElementById('clockSun').textContent = '일출 ' + sr + ' · 일몰 ' + ss;
+      }
+
+      var daysHtml = '';
+      var dayLabels = ['오늘', '내일', '모레', '글피'];
+      for (var d = 1; d <= 3 && d < data.daily.time.length; d++) {
+        var dtParts = String(data.daily.time[d]).split('-');
+        var dtObj = new Date(parseInt(dtParts[0], 10), parseInt(dtParts[1], 10) - 1, parseInt(dtParts[2], 10));
+        var dName = (d === 1 ? '내일 (' : '') + WEEKDAY_SHORT[dtObj.getDay()] + (d === 1 ? ')' : '요일');
+        var dCond = wmoText(data.daily.weather_code[d]);
+        var dLow = Math.round(data.daily.temperature_2m_min[d]);
+        var dHigh = Math.round(data.daily.temperature_2m_max[d]);
+        var dPop = data.daily.precipitation_probability_max[d] || 0;
+        var extra = dPop >= 40 ? ' ' + dPop + '%' : '';
+        daysHtml += '<div class="day-cell"><div class="day-name">' + esc(dName) + '</div><div class="day-info">' +
+          esc(dCond + extra) + ' · ' + dLow + '° / ' + dHigh + '°</div></div>';
+      }
+      document.getElementById('daysRow').innerHTML = daysHtml;
+    }
+
+    if (data.hourly && data.hourly.time) {
+      var now = new Date();
+      var startIdx = 0;
+      for (var i = 0; i < data.hourly.time.length; i++) {
+        var tStr = String(data.hourly.time[i]);
+        var hr = parseInt(tStr.slice(11, 13), 10);
+        var day = parseInt(tStr.slice(8, 10), 10);
+        if (day === now.getDate() && hr >= now.getHours() + 1) {
+          startIdx = i;
+          break;
+        }
+      }
+      var hHtml = '';
+      for (var k = 0; k < 6; k++) {
+        var idx = startIdx + k * 2;
+        if (idx >= data.hourly.time.length) break;
+        var hStr = parseInt(String(data.hourly.time[idx]).slice(11, 13), 10) + '시';
+        var hCond = wmoText(data.hourly.weather_code[idx]);
+        var hTemp = Math.round(data.hourly.temperature_2m[idx]);
+        hHtml += '<div class="hour-cell"><div class="hour-time">' + hStr + '</div><div class="hour-cond">' +
+          esc(hCond) + '</div><div class="hour-temp">' + hTemp + '°</div></div>';
+      }
+      if (hHtml) document.getElementById('hoursRow').innerHTML = hHtml;
+    }
+
+    var tNow = new Date();
+    document.getElementById('weatherAttr').innerHTML = '실시간: <a href="https://open-meteo.com/">Open-Meteo</a> · 갱신 ' + timeHM(tNow);
+  }
+
+  function renderAq(data) {
+    if (!data || !data.current) return;
+    var p10 = Math.round(data.current.pm10);
+    var p25 = Math.round(data.current.pm2_5);
+    var g10 = pm10Grade(p10);
+    var g25 = pm25Grade(p25);
+    var el10 = document.getElementById('aqPm10');
+    var el25 = document.getElementById('aqPm25');
+    el10.textContent = p10 + ' ' + g10.label;
+    el10.className = 'aq-badge-val ' + g10.cls;
+    el25.textContent = p25 + ' ' + g25.label;
+    el25.className = 'aq-badge-val ' + g25.cls;
+    focusAqText = 'PM10 ' + p10 + ' ' + g10.label;
+    updateFocusWeather();
+  }
+
+  /* Render News */
+  function formatPub(pubStr) {
+    if (!pubStr) return '';
+    // rss2json returns UTC "YYYY-MM-DD HH:MM:SS"
+    var m = String(pubStr).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+    if (!m) return pubStr;
+    var d = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), parseInt(m[4], 10), parseInt(m[5], 10)));
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function renderNews(data, sourceLabel) {
+    if (!data || data.status !== 'ok' || !data.items || !data.items.length) return false;
+    var maxItems = 8;
+    var html = '';
+    var count = 0;
+    for (var i = 0; i < data.items.length && count < maxItems; i++) {
+      var it = data.items[i];
+      var title = (it.title || '').replace(/\s+/g, ' ').trim();
+      var link = it.link || '#';
+      if (!title || link.indexOf('http') !== 0) continue;
+      var isHot = count < 2 || title.indexOf('[속보]') !== -1 || title.indexOf('속보') !== -1;
+      var badge = isHot ? '속보' : '뉴스';
+      var pub = formatPub(it.pubDate);
+      html += '<div class="news-col"><a class="news-item" href="' + esc(link) + '">';
+      html += '<div class="news-meta' + (isHot ? ' hot' : '') + '">' + badge + '</div>';
+      html += '<div class="news-headline">' + esc(title) + '</div>';
+      html += '<div class="news-src">' + esc(sourceLabel) + (pub ? ' · ' + esc(pub) : '') + '</div>';
+      html += '</a></div>';
+      count++;
+    }
+    if (count > 0) {
+      document.getElementById('newsGrid').innerHTML = html;
+      document.getElementById('newsSub').textContent = sourceLabel + ' · 실시간 갱신 ' + timeHM(new Date());
+      return true;
+    }
+    return false;
+  }
+
+  /* Restore cached snapshots from localStorage */
+  function restoreCache() {
+    try {
+      var w = lsGet('ipad_live_weather', '');
+      if (w) renderWeather(JSON.parse(w));
+      var aq = lsGet('ipad_live_aq', '');
+      if (aq) renderAq(JSON.parse(aq));
+      var nw = lsGet('ipad_live_news', '');
+      if (nw) {
+        var obj = JSON.parse(nw);
+        renderNews(obj.data, obj.src || '연합뉴스');
+      }
+    } catch (e) {}
+  }
+
+  function finishSyncOne() {
+    syncingCount--;
+    if (syncingCount > 0) return;
+    if (lastWeatherOk || lastNewsOk) {
+      lastSyncTime = new Date();
+      setNetStatus('online', '실시간 연결 · ' + timeHMS(lastSyncTime) + ' 갱신');
+      if (retryTimer) { clearInterval(retryTimer); retryTimer = null; }
+    } else {
+      setNetStatus('offline', '테더링 대기 중 (10초마다 재시도)');
+      ensureRetryLoop();
+    }
+  }
+
+  function fetchWeatherAndAq() {
+    syncingCount += 2;
+    setNetStatus('syncing', '갱신 중...');
+    xhrGetJson(WEATHER_URL, function(data) {
+      lastWeatherOk = true;
+      lsSet('ipad_live_weather', JSON.stringify(data));
+      renderWeather(data);
+      finishSyncOne();
+    }, function() {
+      finishSyncOne();
+    });
+
+    xhrGetJson(AQ_URL, function(data) {
+      lsSet('ipad_live_aq', JSON.stringify(data));
+      renderAq(data);
+      finishSyncOne();
+    }, function() {
+      finishSyncOne();
+    });
+  }
+
+  function fetchNews() {
+    syncingCount++;
+    setNetStatus('syncing', '속보 갱신 중...');
+    xhrGetJson(NEWS_YNA_URL, function(data) {
+      if (renderNews(data, '연합뉴스')) {
+        lastNewsOk = true;
+        lsSet('ipad_live_news', JSON.stringify({ src: '연합뉴스', data: data }));
+        finishSyncOne();
+        return;
+      }
+      xhrGetJson(NEWS_GOOGLE_URL, function(gData) {
+        if (renderNews(gData, '구글 뉴스')) {
+          lastNewsOk = true;
+          lsSet('ipad_live_news', JSON.stringify({ src: '구글 뉴스', data: gData }));
+        }
+        finishSyncOne();
+      }, finishSyncOne);
+    }, function() {
+      xhrGetJson(NEWS_GOOGLE_URL, function(gData) {
+        if (renderNews(gData, '구글 뉴스')) {
+          lastNewsOk = true;
+          lsSet('ipad_live_news', JSON.stringify({ src: '구글 뉴스', data: gData }));
+        }
+        finishSyncOne();
+      }, finishSyncOne);
+    });
+  }
+
+  function refreshAll() {
+    if (syncingCount > 0) return;
+    lastWeatherOk = false;
+    lastNewsOk = false;
+    fetchWeatherAndAq();
+    fetchNews();
+  }
+
+  function ensureRetryLoop() {
+    if (retryTimer) return;
+    retryTimer = setInterval(function() {
+      if (syncingCount === 0) refreshAll();
+    }, 10000);
+  }
+
+  document.getElementById('btnRefresh').onclick = function() {
+    refreshAll();
+  };
+
+  /* Tethering / Network events */
+  window.addEventListener('online', function() {
+    setNetStatus('syncing', '테더링 연결 감지! 갱신 중...');
+    setTimeout(refreshAll, 300);
+  });
+  window.addEventListener('offline', function() {
+    setNetStatus('offline', '테더링 끊김 (마지막 정보 표시)');
+    ensureRetryLoop();
+  });
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) refreshAll();
+  });
+  window.addEventListener('pageshow', function() {
+    refreshAll();
+  });
+
+  /* Boot */
+  restoreCache();
+  refreshAll();
+
+  /* Periodic live polling while tethered */
+  setInterval(function() {
+    if (navigator.onLine !== false) fetchNews();
+  }, 120000); // 뉴스: 2분마다 실시간 갱신
+
+  setInterval(function() {
+    if (navigator.onLine !== false) fetchWeatherAndAq();
+  }, 600000); // 날씨·대기: 10분마다 갱신
+})();
+</script>
+</body>
+</html>
