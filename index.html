@@ -222,58 +222,129 @@
   @media (min-width: 721px) {
     html, body {
       height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
     }
     body {
-      padding: 12px 16px 8px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
-      overflow: hidden;
+      padding: 0;
+      padding-bottom: 0;
     }
+    /* Fixed frame: no nested flex-column height math (iOS 12 Safari safe) */
     .wrap {
-      height: 100%;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .topbar {
-      -webkit-flex: 0 0 auto;
-      flex: 0 0 auto;
-      margin-bottom: 10px;
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      right: 12px;
+      height: 42px;
+      margin: 0;
+      overflow: hidden;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
     }
-    .main-grid {
-      -webkit-flex: 1 1 auto;
-      flex: 1 1 auto;
-      min-height: 0;
+    .brand {
       margin-bottom: 0;
-    }
-    .col {
-      height: 100%;
-      min-height: 0;
-      max-height: 100%;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+      min-width: 0;
       overflow: hidden;
     }
-    .col-left {
-      width: 42%;
+    .brand-title {
+      font-size: 17px;
+      margin-right: 10px;
+      white-space: nowrap;
     }
-    .col-news {
-      width: 58%;
+    .net-badge {
+      white-space: nowrap;
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+    .toolbar {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+    }
+    .pill-btn {
+      height: 36px;
+      line-height: 36px;
+      font-size: 13px;
+      padding: 0 12px;
+      margin-left: 6px;
+      margin-bottom: 0;
+      white-space: nowrap;
     }
 
-    .col-left .card {
-      margin-bottom: 12px;
+    .main-grid {
+      display: block;
+      position: absolute;
+      top: 58px;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      margin: 0;
+      padding: 0;
     }
-    .col-left .clock-card {
-      -webkit-flex: 37 1 0;
-      flex: 37 1 0;
+    .col {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      height: auto;
       min-height: 0;
-      padding: 10px 20px;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      display: block;
+      overflow: visible;
     }
-    .col-left .weather-card {
-      -webkit-flex: 63 1 0;
-      flex: 63 1 0;
-      min-height: 0;
-      margin-bottom: 0;
-      padding: 12px 16px;
+    .col-left {
+      left: 0;
+      width: 41%;
+    }
+    .col-news {
+      right: 0;
+      width: 57.5%;
+    }
+    .main-grid .card {
+      margin: 0;
+    }
+
+    /* Clock card: fixed height band at the top of the left column */
+    .col-left .card.clock-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 39%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      margin: 0;
+      overflow: hidden;
+    }
+    /* Weather card: fills the rest of the left column */
+    .col-left .card.weather-card {
+      position: absolute;
+      top: 41.5%;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      margin: 0;
+      overflow: hidden;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -285,37 +356,90 @@
       margin-bottom: 6px;
     }
 
-    .col-news .card {
-      -webkit-flex: 1 1 auto;
-      flex: 1 1 auto;
-      min-height: 0;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
-      padding: 12px 16px 10px;
-      margin-bottom: 0;
+    /* News card: fixed frame with absolutely placed head and scrolling list */
+    .col-news .card.news-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      display: block;
     }
     .news-head {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      padding: 9px 14px 4px 14px;
+      box-sizing: border-box;
+      overflow: hidden;
+      margin: 0;
+    }
+    .news-card .news-head-row {
+      margin-bottom: 2px;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+    }
+    .news-card .news-chips {
       -webkit-flex: 0 0 auto;
       flex: 0 0 auto;
-      margin-bottom: 6px;
     }
-    .news-list {
-      -webkit-flex: 1 1 auto;
-      flex: 1 1 auto;
-      min-height: 0;
+    .news-card .chip-btn {
+      height: 32px;
+      line-height: 32px;
+      min-width: 56px;
+      padding: 0 12px;
+      margin-left: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .news-card .news-list {
+      position: absolute;
+      top: 70px;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding-right: 2px;
+      box-sizing: border-box;
+      padding: 0 2px 0 0;
     }
-    .foot-tip {
+    .news-card .news-item {
+      overflow: hidden;
+    }
+    .news-card .news-top {
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+    }
+    .news-card .news-meta {
       -webkit-flex: 0 0 auto;
       flex: 0 0 auto;
-      margin-top: 6px;
-      white-space: nowrap;
+    }
+    .news-card .news-src {
+      -webkit-flex: 0 1 auto;
+      flex: 0 1 auto;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .news-card .news-time {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      padding-left: 8px;
+      text-align: right;
+    }
+    .news-card .news-headline {
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    .wrap .foot-tip {
+      display: none;
     }
 
     /* Clock compact */
@@ -418,7 +542,7 @@
   }
 
   /* Taller tablets (1024x768 full-screen home-screen app): use the spare height for legibility */
-  @media (min-width: 721px) and (min-height: 700px) {
+  @media (min-width: 960px) and (min-height: 700px) {
     .col-left .clock-card {
       padding: 14px 24px;
     }
