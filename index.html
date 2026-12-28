@@ -185,12 +185,14 @@
     color: var(--key-text);
   }
 
-  /* Top 2-column row: Clock + Weather */
-  .top-grid {
+  /* Main 2-column layout: left = clock over weather, right = breaking news */
+  .main-grid {
     display: -webkit-flex;
     display: flex;
     -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
+    -webkit-align-items: stretch;
+    align-items: stretch;
     margin-left: -8px;
     margin-right: -8px;
   }
@@ -205,15 +207,6 @@
     flex-direction: column;
   }
 
-  @media (min-width: 760px) {
-    .col-clock {
-      width: 52%;
-    }
-    .col-weather {
-      width: 48%;
-    }
-  }
-
   .card {
     background: var(--card);
     border-radius: 20px;
@@ -224,6 +217,160 @@
   .col .card {
     -webkit-flex: 1 1 auto;
     flex: 1 1 auto;
+  }
+
+  /* Tablet / landscape: left column (42%) = clock + weather, right column (58%) = news.
+     Left cards are compacted so the whole dashboard fits one iPad Safari screen (~600px tall). */
+  @media (min-width: 721px) {
+    .col-left {
+      width: 42%;
+    }
+    .col-news {
+      width: 58%;
+    }
+
+    .col-left .card {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-bottom: 12px;
+    }
+
+    .col-news .card {
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .col-news .card-head {
+      margin-bottom: 8px;
+    }
+
+    .col-news .news-grid {
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Clock compact */
+    .col-left .clock-card {
+      padding: 12px 20px;
+    }
+    .col-left .clock-ampm {
+      font-size: 18px;
+      margin-right: 8px;
+    }
+    .col-left .clock-digits {
+      font-size: 84px;
+    }
+    .col-left .clock-sec {
+      font-size: 26px;
+      margin-left: 4px;
+    }
+    .col-left .clock-date-row {
+      margin-top: 8px;
+    }
+    .col-left .clock-date {
+      font-size: 17px;
+    }
+    .col-left .clock-sun {
+      font-size: 12px;
+      margin-top: 0;
+    }
+    .col-left .year-bar-wrap {
+      margin-top: 8px;
+    }
+    .col-left .year-bar-label {
+      margin-bottom: 4px;
+    }
+
+    /* Weather compact */
+    .col-left .weather-card {
+      padding: 12px 16px;
+    }
+    .col-left .weather-card .card-head {
+      margin-bottom: 8px;
+    }
+    .col-left .weather-card .weather-main {
+      margin-bottom: 8px;
+    }
+    .col-left .weather-card .weather-temp {
+      font-size: 40px;
+      margin-right: 8px;
+    }
+    .col-left .weather-card .weather-cond {
+      font-size: 14px;
+    }
+    .col-left .weather-card .weather-feels {
+      font-size: 11px;
+      margin-top: 1px;
+    }
+    .col-left .weather-card .aq-badge {
+      min-width: 52px;
+      padding: 4px 6px;
+      margin-left: 4px;
+      margin-top: 2px;
+    }
+    .col-left .weather-card .aq-badge-label {
+      font-size: 10px;
+    }
+    .col-left .weather-card .aq-badge-val {
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .col-left .weather-card .hours-row {
+      margin-bottom: 5px;
+    }
+    .col-left .weather-card .hour-cell {
+      padding: 4px 2px;
+    }
+    .col-left .weather-card .hour-time {
+      font-size: 10px;
+    }
+    .col-left .weather-card .hour-cond {
+      font-size: 10px;
+      margin: 1px 0;
+      white-space: normal;
+      line-height: 1.15;
+    }
+    .col-left .weather-card .hour-temp {
+      font-size: 13px;
+    }
+    .col-left .weather-card .day-cell {
+      padding: 5px 8px;
+    }
+    .col-left .weather-card .day-info {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .col-left .weather-card .attribution {
+      margin-top: 4px;
+    }
+
+    body {
+      padding-bottom: 14px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      margin-bottom: 10px;
+    }
+  }
+
+  @media (min-width: 721px) and (max-width: 959px) {
+    .col-left .clock-digits {
+      font-size: 56px;
+    }
+    .col-left .clock-sec {
+      font-size: 20px;
+    }
+    .col-left .clock-ampm {
+      font-size: 15px;
+    }
   }
 
   .card-head {
@@ -486,6 +633,7 @@
   }
 
   .news-grid {
+    position: relative;
     display: -webkit-flex;
     display: flex;
     -webkit-flex-wrap: wrap;
@@ -498,21 +646,16 @@
     width: 100%;
     padding-left: 6px;
     padding-right: 6px;
-    margin-bottom: 10px;
-  }
-
-  @media (min-width: 760px) {
-    .news-col { width: 50%; }
+    margin-bottom: 5px;
   }
 
   .news-item {
     display: block;
     background: var(--fill);
-    border-radius: 14px;
-    padding: 13px 15px;
+    border-radius: 12px;
+    padding: 7px 12px;
     text-decoration: none;
     color: var(--text);
-    height: 100%;
   }
 
   .news-item:active {
@@ -522,25 +665,36 @@
   }
 
   .news-meta {
-    font-size: 11px;
+    display: inline-block;
+    font-size: 10px;
     font-weight: 700;
+    line-height: 1.5;
+    padding: 0 5px;
+    border-radius: 5px;
     color: var(--accent);
-    margin-bottom: 5px;
+    margin-right: 6px;
+    vertical-align: 1px;
   }
 
-  .news-meta.hot { color: var(--red); }
+  .news-meta.hot {
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0 4px;
+  }
 
   .news-headline {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--text);
   }
 
-  .news-src {
+  .news-time {
+    display: inline-block;
     font-size: 11px;
     color: var(--quiet);
-    margin-top: 6px;
+    margin-left: 8px;
+    white-space: nowrap;
   }
 
   /* Focus mode */
@@ -627,9 +781,9 @@
     </div>
   </div>
 
-  <!-- Row 1: Clock & Weather -->
-  <div class="top-grid">
-    <div class="col col-clock">
+  <!-- Main layout: left = clock over weather, right = breaking news -->
+  <div class="main-grid">
+    <div class="col col-left">
       <div class="card clock-card">
         <div>
           <span class="clock-ampm" id="clockAmpm">오전</span><span class="clock-digits" id="clockTime">11:25</span><span class="clock-sec" id="clockSec">00</span>
@@ -648,10 +802,8 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="col col-weather">
-      <div class="card">
+      <div class="card weather-card">
         <div class="card-head">
           <div class="card-title">안산시 날씨 · 대기</div>
           <div class="card-sub" id="weatherSub">최저 -2° / 최고 3° · 강수 74%</div>
@@ -693,23 +845,24 @@
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Row 2: Breaking News -->
-  <div class="card">
-    <div class="card-head">
-      <div class="card-title"><span class="live-dot"></span>뉴스속보</div>
-      <div class="card-sub" id="newsSub">연합뉴스 · 2분마다 자동 갱신</div>
-    </div>
-    <div class="news-grid" id="newsGrid">
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228037000002"><div class="news-meta hot">속보</div><div class="news-headline">대규모 공연 앞두고 숙박 예약 일방 취소하면 요금 2배 배상…고속열차 2시간 지연 시 전액 배상</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228044600002"><div class="news-meta">뉴스</div><div class="news-headline">한은·예보 등 6개 기관 노조, 오는 31일 공공기관 지방 이전 반대 공동집회 개최</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228008700071"><div class="news-meta hot">속보</div><div class="news-headline">트럼프 "대중 반도체 수출통제법 서명하지 않겠다…거부권 없이 발효는 허용"</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228020000003"><div class="news-meta">뉴스</div><div class="news-headline">고가주택 보유세 부담 우려…서울 아파트 임대차 시장서 월세 물건 증가 가파르다</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261227028200003"><div class="news-meta">뉴스</div><div class="news-headline">연말특수 실종…국내 600대 기업 내년 1월 경기전망지수(BSI) 95.9, 우려 우세</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261224146500002"><div class="news-meta">뉴스</div><div class="news-headline">가상자산 거래소 4곳에 해킹 협박 8건…금감원 긴급 보고체계·핫라인 구축</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228011551001"><div class="news-meta">뉴스</div><div class="news-headline">이 대통령 "국민의힘, 독재 말하기 전 불법계엄 반성해야"…공공기관 이전 공방 격화</div><div class="news-src">연합뉴스 · 12-28 10:30</div></a></div>
-      <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228006800099"><div class="news-meta">뉴스</div><div class="news-headline">이스라엘 중앙은행 총재 내년 3월 조기 사임 의사…새 정권 출범 한 달 만</div><div class="news-src">연합뉴스 · 12-28 07:30</div></a></div>
+    <div class="col col-news">
+      <div class="card news-card">
+        <div class="card-head">
+          <div class="card-title"><span class="live-dot"></span>뉴스속보</div>
+          <div class="card-sub" id="newsSub">연합뉴스 · 2분마다 자동 갱신</div>
+        </div>
+        <div class="news-grid" id="newsGrid">
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228037000002"><span class="news-meta hot">속보</span><span class="news-headline">대규모 공연 앞두고 숙박 예약 일방 취소하면 요금 2배 배상…고속열차 2시간 지연 시 전액 배상</span><span class="news-time">12-28 10:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228044600002"><span class="news-meta">뉴스</span><span class="news-headline">한은·예보 등 6개 기관 노조, 오는 31일 공공기관 지방 이전 반대 공동집회 개최</span><span class="news-time">12-28 10:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228008700071"><span class="news-meta hot">속보</span><span class="news-headline">트럼프 "대중 반도체 수출통제법 서명하지 않겠다…거부권 없이 발효는 허용"</span><span class="news-time">12-28 07:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228020000003"><span class="news-meta">뉴스</span><span class="news-headline">고가주택 보유세 부담 우려…서울 아파트 임대차 시장서 월세 물건 증가 가파르다</span><span class="news-time">12-28 10:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261227028200003"><span class="news-meta">뉴스</span><span class="news-headline">연말특수 실종…국내 600대 기업 내년 1월 경기전망지수(BSI) 95.9, 우려 우세</span><span class="news-time">12-28 07:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261224146500002"><span class="news-meta">뉴스</span><span class="news-headline">가상자산 거래소 4곳에 해킹 협박 8건…금감원 긴급 보고체계·핫라인 구축</span><span class="news-time">12-28 07:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228011551001"><span class="news-meta">뉴스</span><span class="news-headline">이 대통령 "국민의힘, 독재 말하기 전 불법계엄 반성해야"…공공기관 이전 공방 격화</span><span class="news-time">12-28 10:30</span></a></div>
+          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228006800099"><span class="news-meta">뉴스</span><span class="news-headline">이스라엘 중앙은행 총재 내년 3월 조기 사임 의사…새 정권 출범 한 달 만</span><span class="news-time">12-28 07:30</span></a></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -754,6 +907,9 @@
   var focusAqText = 'PM10 22';
   var retryTimer = null;
   var syncingCount = 0;
+  var lastNewsData = null;
+  var lastNewsSrc = '';
+  var newsResizeTimer = null;
 
   function lsGet(k, fallback) {
     try {
@@ -1021,18 +1177,37 @@
   }
 
   /* Render News */
-  function formatPub(pubStr) {
+  function formatNewsTime(pubStr) {
     if (!pubStr) return '';
     // rss2json returns UTC "YYYY-MM-DD HH:MM:SS"
     var m = String(pubStr).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
     if (!m) return pubStr;
     var d = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), parseInt(m[4], 10), parseInt(m[5], 10)));
-    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var now = new Date();
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) {
+      return hm;
+    }
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + hm;
+  }
+
+  /* Keep only the headline cards that fully fit the fixed-height news column (tablet/landscape) */
+  function pruneNewsToFit() {
+    if (!window.matchMedia || !window.matchMedia('(min-width: 721px)').matches) return;
+    var grid = document.getElementById('newsGrid');
+    if (!grid) return;
+    var guard = 0;
+    while (grid.children.length > 1 && guard < 30) {
+      var last = grid.lastElementChild;
+      if (last.offsetTop + last.offsetHeight <= grid.clientHeight + 1) break;
+      grid.removeChild(last);
+      guard++;
+    }
   }
 
   function renderNews(data, sourceLabel) {
     if (!data || data.status !== 'ok' || !data.items || !data.items.length) return false;
-    var maxItems = 8;
+    var maxItems = 14;
     var html = '';
     var count = 0;
     for (var i = 0; i < data.items.length && count < maxItems; i++) {
@@ -1042,17 +1217,20 @@
       if (!title || link.indexOf('http') !== 0) continue;
       var isHot = count < 2 || title.indexOf('[속보]') !== -1 || title.indexOf('속보') !== -1;
       var badge = isHot ? '속보' : '뉴스';
-      var pub = formatPub(it.pubDate);
+      var pub = formatNewsTime(it.pubDate);
       html += '<div class="news-col"><a class="news-item" href="' + esc(link) + '">';
-      html += '<div class="news-meta' + (isHot ? ' hot' : '') + '">' + badge + '</div>';
-      html += '<div class="news-headline">' + esc(title) + '</div>';
-      html += '<div class="news-src">' + esc(sourceLabel) + (pub ? ' · ' + esc(pub) : '') + '</div>';
+      html += '<span class="news-meta' + (isHot ? ' hot' : '') + '">' + badge + '</span>';
+      html += '<span class="news-headline">' + esc(title) + '</span>';
+      if (pub) html += '<span class="news-time">' + esc(pub) + '</span>';
       html += '</a></div>';
       count++;
     }
     if (count > 0) {
+      lastNewsData = data;
+      lastNewsSrc = sourceLabel;
       document.getElementById('newsGrid').innerHTML = html;
       document.getElementById('newsSub').textContent = sourceLabel + ' · 실시간 갱신 ' + timeHM(new Date());
+      pruneNewsToFit();
       return true;
     }
     return false;
@@ -1166,6 +1344,16 @@
   document.addEventListener('visibilitychange', function() {
     if (!document.hidden) refreshAll();
   });
+
+  /* Re-fit the news list when the screen size or orientation changes */
+  function refitNews() {
+    if (newsResizeTimer) clearTimeout(newsResizeTimer);
+    newsResizeTimer = setTimeout(function() {
+      if (lastNewsData) renderNews(lastNewsData, lastNewsSrc);
+    }, 200);
+  }
+  window.addEventListener('resize', refitNews);
+  window.addEventListener('orientationchange', refitNews);
   window.addEventListener('pageshow', function() {
     refreshAll();
   });
