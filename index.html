@@ -219,9 +219,36 @@
     flex: 1 1 auto;
   }
 
-  /* Tablet / landscape: left column (42%) = clock + weather, right column (58%) = news.
-     Left cards are compacted so the whole dashboard fits one iPad Safari screen (~600px tall). */
   @media (min-width: 721px) {
+    html, body {
+      height: 100%;
+    }
+    body {
+      padding: 12px 16px 8px;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+    .wrap {
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+    .topbar {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-bottom: 10px;
+    }
+    .main-grid {
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-bottom: 0;
+    }
+    .col {
+      min-height: 0;
+    }
     .col-left {
       width: 42%;
     }
@@ -230,37 +257,65 @@
     }
 
     .col-left .card {
-      -webkit-flex: 0 0 auto;
-      flex: 0 0 auto;
       margin-bottom: 12px;
+    }
+    .col-left .clock-card {
+      -webkit-flex: 37 1 0;
+      flex: 37 1 0;
+      min-height: 0;
+      padding: 10px 20px;
+    }
+    .col-left .weather-card {
+      -webkit-flex: 63 1 0;
+      flex: 63 1 0;
+      min-height: 0;
+      margin-bottom: 0;
+      padding: 12px 16px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    .col-left .weather-card .card-head {
+      margin-bottom: 6px;
     }
 
     .col-news .card {
       -webkit-flex: 1 1 auto;
       flex: 1 1 auto;
+      min-height: 0;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
       flex-direction: column;
-      padding: 14px 18px;
-      margin-bottom: 12px;
+      padding: 12px 16px 10px;
+      margin-bottom: 0;
     }
-
-    .col-news .card-head {
-      margin-bottom: 8px;
+    .news-head {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-bottom: 6px;
     }
-
-    .col-news .news-grid {
+    .news-list {
       -webkit-flex: 1 1 auto;
       flex: 1 1 auto;
       min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+    .foot-tip {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-top: 6px;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Clock compact */
-    .col-left .clock-card {
-      padding: 12px 20px;
-    }
     .col-left .clock-ampm {
       font-size: 18px;
       margin-right: 8px;
@@ -290,14 +345,8 @@
     }
 
     /* Weather compact */
-    .col-left .weather-card {
-      padding: 12px 16px;
-    }
-    .col-left .weather-card .card-head {
-      margin-bottom: 8px;
-    }
     .col-left .weather-card .weather-main {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .col-left .weather-card .weather-temp {
       font-size: 40px;
@@ -351,14 +400,6 @@
     .col-left .weather-card .attribution {
       margin-top: 4px;
     }
-
-    body {
-      padding-bottom: 14px;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom));
-    }
-    .topbar {
-      margin-bottom: 10px;
-    }
   }
 
   @media (min-width: 721px) and (max-width: 959px) {
@@ -369,6 +410,72 @@
       font-size: 20px;
     }
     .col-left .clock-ampm {
+      font-size: 15px;
+    }
+  }
+
+  /* Taller tablets (1024x768 full-screen home-screen app): use the spare height for legibility */
+  @media (min-width: 721px) and (min-height: 700px) {
+    .col-left .clock-card {
+      padding: 14px 24px;
+    }
+    .col-left .clock-ampm {
+      font-size: 22px;
+    }
+    .col-left .clock-digits {
+      font-size: 100px;
+    }
+    .col-left .clock-sec {
+      font-size: 34px;
+    }
+    .col-left .clock-date {
+      font-size: 20px;
+    }
+    .col-left .clock-sun {
+      font-size: 13px;
+    }
+    .col-left .weather-card {
+      padding: 16px 20px;
+    }
+    .col-left .weather-card .weather-temp {
+      font-size: 52px;
+    }
+    .col-left .weather-card .weather-cond {
+      font-size: 17px;
+    }
+    .col-left .weather-card .weather-feels {
+      font-size: 12px;
+    }
+    .col-left .weather-card .aq-badge {
+      min-width: 62px;
+      padding: 6px 8px;
+    }
+    .col-left .weather-card .aq-badge-label {
+      font-size: 11px;
+    }
+    .col-left .weather-card .aq-badge-val {
+      font-size: 14px;
+    }
+    .col-left .weather-card .hour-cell {
+      padding: 10px 3px;
+    }
+    .col-left .weather-card .hour-time {
+      font-size: 12px;
+    }
+    .col-left .weather-card .hour-cond {
+      font-size: 12px;
+      margin: 3px 0;
+    }
+    .col-left .weather-card .hour-temp {
+      font-size: 17px;
+    }
+    .col-left .weather-card .day-cell {
+      padding: 10px 9px;
+    }
+    .col-left .weather-card .day-info {
+      font-size: 12px;
+    }
+    .news-headline {
       font-size: 15px;
     }
   }
@@ -632,28 +739,65 @@
     margin-right: 8px;
   }
 
-  .news-grid {
-    position: relative;
+  .news-head-row {
     display: -webkit-flex;
     display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 4px;
     -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
-    margin-left: -6px;
-    margin-right: -6px;
   }
 
-  .news-col {
-    width: 100%;
-    padding-left: 6px;
-    padding-right: 6px;
-    margin-bottom: 5px;
+  .news-chips {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+
+  .chip-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    height: 44px;
+    min-width: 66px;
+    padding: 0 14px;
+    margin-left: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .chip-btn:active {
+    opacity: 0.78;
+    -webkit-transform: scale(0.97);
+    transform: scale(0.97);
+  }
+
+  .chip-btn.active {
+    background: var(--key-bg);
+    color: var(--key-text);
+  }
+
+  .news-list {
+    position: relative;
   }
 
   .news-item {
     display: block;
     background: var(--fill);
     border-radius: 12px;
-    padding: 7px 12px;
+    padding: 8px 12px 9px;
+    margin-bottom: 6px;
     text-decoration: none;
     color: var(--text);
   }
@@ -664,6 +808,16 @@
     transform: scale(0.99);
   }
 
+  .news-top {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+
   .news-meta {
     display: inline-block;
     font-size: 10px;
@@ -671,15 +825,29 @@
     line-height: 1.5;
     padding: 0 5px;
     border-radius: 5px;
-    color: var(--accent);
+    color: var(--quiet);
     margin-right: 6px;
-    vertical-align: 1px;
   }
 
   .news-meta.hot {
     color: var(--red);
     border: 1px solid var(--red);
     padding: 0 4px;
+  }
+
+  .news-src {
+    color: var(--quiet);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  .news-time {
+    margin-left: auto;
+    color: var(--quiet);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-left: 8px;
   }
 
   .news-headline {
@@ -689,12 +857,11 @@
     color: var(--text);
   }
 
-  .news-time {
-    display: inline-block;
-    font-size: 11px;
+  .news-empty {
     color: var(--quiet);
-    margin-left: 8px;
-    white-space: nowrap;
+    font-size: 13px;
+    padding: 18px 4px;
+    text-align: center;
   }
 
   /* Focus mode */
@@ -848,19 +1015,18 @@
 
     <div class="col col-news">
       <div class="card news-card">
-        <div class="card-head">
-          <div class="card-title"><span class="live-dot"></span>뉴스속보</div>
-          <div class="card-sub" id="newsSub">연합뉴스 · 2분마다 자동 갱신</div>
+        <div class="news-head" id="newsHead">
+          <div class="news-head-row">
+            <div class="card-title"><span class="live-dot"></span>뉴스속보</div>
+            <div class="news-chips">
+              <button type="button" class="chip-btn" id="chipBreaking">속보만</button>
+              <button type="button" class="chip-btn active" id="chipAll">전체</button>
+            </div>
+          </div>
+          <div class="card-sub" id="newsSub">속보 0건 · 전체 0건 · 2분 자동 갱신</div>
         </div>
-        <div class="news-grid" id="newsGrid">
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228037000002"><span class="news-meta hot">속보</span><span class="news-headline">대규모 공연 앞두고 숙박 예약 일방 취소하면 요금 2배 배상…고속열차 2시간 지연 시 전액 배상</span><span class="news-time">12-28 10:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228044600002"><span class="news-meta">뉴스</span><span class="news-headline">한은·예보 등 6개 기관 노조, 오는 31일 공공기관 지방 이전 반대 공동집회 개최</span><span class="news-time">12-28 10:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228008700071"><span class="news-meta hot">속보</span><span class="news-headline">트럼프 "대중 반도체 수출통제법 서명하지 않겠다…거부권 없이 발효는 허용"</span><span class="news-time">12-28 07:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228020000003"><span class="news-meta">뉴스</span><span class="news-headline">고가주택 보유세 부담 우려…서울 아파트 임대차 시장서 월세 물건 증가 가파르다</span><span class="news-time">12-28 10:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261227028200003"><span class="news-meta">뉴스</span><span class="news-headline">연말특수 실종…국내 600대 기업 내년 1월 경기전망지수(BSI) 95.9, 우려 우세</span><span class="news-time">12-28 07:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261224146500002"><span class="news-meta">뉴스</span><span class="news-headline">가상자산 거래소 4곳에 해킹 협박 8건…금감원 긴급 보고체계·핫라인 구축</span><span class="news-time">12-28 07:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228011551001"><span class="news-meta">뉴스</span><span class="news-headline">이 대통령 "국민의힘, 독재 말하기 전 불법계엄 반성해야"…공공기관 이전 공방 격화</span><span class="news-time">12-28 10:30</span></a></div>
-          <div class="news-col"><a class="news-item" href="https://www.yna.co.kr/view/AKR20261228006800099"><span class="news-meta">뉴스</span><span class="news-headline">이스라엘 중앙은행 총재 내년 3월 조기 사임 의사…새 정권 출범 한 달 만</span><span class="news-time">12-28 07:30</span></a></div>
+        <div class="news-list" id="newsList">
+          <div class="news-empty">속보를 불러오는 중...</div>
         </div>
       </div>
     </div>
@@ -897,19 +1063,67 @@
     '&timezone=Asia%2FSeoul&forecast_days=4';
   var AQ_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + ANSAN_LAT + '&longitude=' + ANSAN_LON +
     '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
-  var NEWS_YNA_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.yna.co.kr/rss/news.xml');
-  var NEWS_GOOGLE_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');
 
+  /* News sources:
+     - proxy:false = outlet feed already sends Access-Control-Allow-Origin: * (direct XHR).
+     - proxy:true  = fetched through https://proxy.cors.dev/ (keyless CORS proxy, 600 req/min, no-store).
+     - tier 1 = every 2 min, tier 2 = every 10 min, tier 3 = every 30 min. */
+  var NEWS_PROXY = 'https://proxy.cors.dev/';
+  var RSS2JSON_API = 'https://api.rss2json.com/v1/api.json';
+  var GOOGLE_SOKBO_URL = 'https://news.google.com/rss/search?q=%EC%86%8D%EB%B3%B4+when:1d&hl=ko&gl=KR&ceid=KR:ko';
+  var NEWS_MAX_AGE_MS = 24 * 3600 * 1000;
+  var NEWS_BATCH = 60;
+  var NEWS_CACHE_KEY = 'ipad_live_news_v2';
+  var NEWS_MODE_KEY = 'ipad_dash_newsmode';
+
+  var NEWS_FEEDS = [
+    { id: 'newsis', name: '뉴시스', url: 'https://www.newsis.com/RSS/sokbo.xml', proxy: false, tier: 1 },
+    { id: 'tvchosun', name: 'TV조선', url: 'https://news.tvchosun.com/site/data/rss/rss.xml', proxy: false, tier: 1 },
+    { id: 'mbn', name: 'MBN', url: 'https://www.mbn.co.kr/rss/', proxy: false, tier: 1 },
+    { id: 'segye', name: '세계일보', url: 'http://www.segye.com/Articles/RSSList/segye_recent.xml', proxy: true, tier: 1 },
+    { id: 'edaily', name: '이데일리', url: 'http://rss.edaily.co.kr/edaily_news.xml', proxy: true, tier: 1 },
+    { id: 'yna', name: '연합뉴스', url: 'https://www.yna.co.kr/rss/news.xml', proxy: true, tier: 1 },
+    { id: 'mk', name: '매일경제', url: 'https://www.mk.co.kr/rss/30000001/', proxy: true, tier: 2 },
+    { id: 'hankyung', name: '한국경제', url: 'https://www.hankyung.com/feed/all-news', proxy: true, tier: 2 },
+    { id: 'chosun', name: '조선일보', url: 'https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml', proxy: true, tier: 2 },
+    { id: 'donga', name: '동아일보', url: 'https://rss.donga.com/total.xml', proxy: true, tier: 2 },
+    { id: 'khan', name: '경향신문', url: 'https://www.khan.co.kr/rss/rssdata/total_news.xml', proxy: true, tier: 2 },
+    { id: 'asiae', name: '아시아경제', url: 'https://view.asiae.co.kr/rss/all.htm', proxy: true, tier: 2 },
+    { id: 'mt', name: '머니투데이', url: 'http://rss.mt.co.kr/mt_news.xml', proxy: true, tier: 2 },
+    { id: 'nocut', name: '노컷뉴스', url: 'https://rss.nocutnews.co.kr/news/news.xml', proxy: true, tier: 2 },
+    { id: 'etoday', name: '이투데이', url: 'https://rss.etoday.co.kr/eto/etoday_news_all.xml', proxy: true, tier: 2 },
+    { id: 'ajunews', name: '아주경제', url: 'https://www.ajunews.com/rss/sokbo.xml', proxy: false, tier: 2 },
+    { id: 'sbs', name: 'SBS', url: 'https://news.sbs.co.kr/news/newsflashRssFeed.do', proxy: true, tier: 3 },
+    { id: 'fnnews', name: '파이낸셜뉴스', url: 'https://www.fnnews.com/rss/r20/fn_realnews_all.xml', proxy: true, tier: 3 }
+  ];
+
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+  var syncingCount = 0;
+  var weatherSyncing = false;
+  var weatherPending = 0;
+  var newsSyncing = false;
+  var newsPending = 0;
+  var newsCycleOk = 0;
+  var newsCycleIndex = 0;
+  var lastNewsCycleAt = 0;
+  var lastWeatherAt = 0;
   var lastWeatherOk = false;
   var lastNewsOk = false;
   var lastSyncTime = null;
   var focusTempText = '안산 1° · 대체로 흐림';
   var focusAqText = 'PM10 22';
   var retryTimer = null;
-  var syncingCount = 0;
-  var lastNewsData = null;
-  var lastNewsSrc = '';
-  var newsResizeTimer = null;
+
+  var feedStore = {};
+  var currentBreaking = [];
+  var currentGeneral = [];
+  var currentViewList = [];
+  var currentTotal = 0;
+  var currentOutlets = 0;
+  var newsViewMode = lsGet(NEWS_MODE_KEY, 'all') === 'breaking' ? 'breaking' : 'all';
+  var newsShown = 0;
+  var lastNewsSig = '';
 
   function lsGet(k, fallback) {
     try {
@@ -926,6 +1140,10 @@
 
   function pad2(n) {
     return n < 10 ? '0' + n : '' + n;
+  }
+
+  function commaNum(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
   function esc(str) {
@@ -988,14 +1206,35 @@
   function xhrGetJson(url, onOk, onErr) {
     var xhr = new XMLHttpRequest();
     var sep = url.indexOf('?') === -1 ? '?' : '&';
-    xhr.open('GET', url + sep + '_t=' + Date.now(), true);
-    xhr.timeout = 8000;
+    xhr.open('GET', url + sep + '_t=' + new Date().getTime(), true);
+    xhr.timeout = 12000;
     xhr.onreadystatechange = function() {
       if (xhr.readyState !== 4) return;
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
           var data = JSON.parse(xhr.responseText);
           onOk(data);
+        } catch (e) {
+          onErr();
+        }
+      } else {
+        onErr();
+      }
+    };
+    xhr.onerror = function() { onErr(); };
+    xhr.ontimeout = function() { onErr(); };
+    try { xhr.send(); } catch (e) { onErr(); }
+  }
+
+  function xhrGetText(url, timeoutMs, onOk, onErr) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = timeoutMs || 12000;
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          onOk(xhr.responseText || '');
         } catch (e) {
           onErr();
         }
@@ -1067,7 +1306,8 @@
     var start = new Date(now.getFullYear(), 0, 1);
     var end = new Date(now.getFullYear() + 1, 0, 1);
     var pct = Math.floor(((now - start) / (end - start)) * 100);
-    if (pct < 0) pct = 0; if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
     document.getElementById('yearLabel').textContent = now.getFullYear() + '년 진행률';
     document.getElementById('yearPct').textContent = pct + '%';
     document.getElementById('yearFill').style.width = pct + '%';
@@ -1115,7 +1355,6 @@
       }
 
       var daysHtml = '';
-      var dayLabels = ['오늘', '내일', '모레', '글피'];
       for (var d = 1; d <= 3 && d < data.daily.time.length; d++) {
         var dtParts = String(data.daily.time[d]).split('-');
         var dtObj = new Date(parseInt(dtParts[0], 10), parseInt(dtParts[1], 10) - 1, parseInt(dtParts[2], 10));
@@ -1176,80 +1415,477 @@
     updateFocusWeather();
   }
 
-  /* Render News */
-  function formatNewsTime(pubStr) {
-    if (!pubStr) return '';
-    // rss2json returns UTC "YYYY-MM-DD HH:MM:SS"
-    var m = String(pubStr).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
-    if (!m) return pubStr;
-    var d = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), parseInt(m[4], 10), parseInt(m[5], 10)));
-    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  /* ---------- News parsing helpers ---------- */
+
+  function decodeEntities(str) {
+    var s = String(str || '');
+    s = s.replace(/<!\[CDATA\[|\]\]>/g, '');
+    var map = {
+      quot: '"', apos: "'", amp: '&', lt: '<', gt: '>', nbsp: ' ',
+      middot: '·', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+      ndash: '–', mdash: '—', bull: '•', sect: '§', copy: '©', reg: '®', times: '×'
+    };
+    var guard = 0;
+    while (guard < 2 && /&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/.test(s)) {
+      s = s.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, function(m, code) {
+        if (code.charAt(0) === '#') {
+          var cp = (code.charAt(1) === 'x' || code.charAt(1) === 'X')
+            ? parseInt(code.substring(2), 16)
+            : parseInt(code.substring(1), 10);
+          if (!isNaN(cp) && cp > 0 && cp <= 65535) {
+            try { return String.fromCharCode(cp); } catch (e) { return m; }
+          }
+          return m;
+        }
+        var key = code.toLowerCase();
+        return map.hasOwnProperty(key) ? map[key] : m;
+      });
+      guard++;
+    }
+    return s;
+  }
+
+  function cleanText(str) {
+    var s = decodeEntities(str);
+    s = s.replace(/<[^>]*>/g, ' ');
+    s = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    return s;
+  }
+
+  function tzOffsetMinutes(z) {
+    if (!z) return 540;
+    var up = String(z).toUpperCase();
+    if (up === 'Z' || up === 'GMT' || up === 'UTC') return 0;
+    var sign = z.charAt(0) === '-' ? -1 : 1;
+    var digits = z.replace(/[^0-9]/g, '');
+    var hh = parseInt(digits.substring(0, 2), 10) || 0;
+    var mm = parseInt(digits.substring(2, 4), 10) || 0;
+    return sign * (hh * 60 + mm);
+  }
+
+  function parseDateStr(raw, defaultUtc) {
+    if (!raw) return 0;
+    var s = String(raw).replace(/<!\[CDATA\[|\]\]>/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (!s) return 0;
+    var m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?\s*(Z|GMT|UTC|[+-]\d{2}:?\d{2})?$/i);
+    if (m) {
+      var off = m[7] ? tzOffsetMinutes(m[7].toUpperCase()) : (defaultUtc ? 0 : 540);
+      var y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, d = parseInt(m[3], 10);
+      var hh = parseInt(m[4] || '0', 10), mi = parseInt(m[5] || '0', 10), se = parseInt(m[6] || '0', 10);
+      return Date.UTC(y, mo, d, hh, mi, se) - off * 60000;
+    }
+    m = s.match(/^(?:[A-Za-z]{3,9}\.?,?\s*)?(\d{1,2})\s+([A-Za-z]{3,9}|\d{1,2})\s+(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(Z|GMT|UTC|[+-]\d{2}:?\d{2})?/i);
+    if (m) {
+      var mo2;
+      if (/^\d+$/.test(m[2])) mo2 = parseInt(m[2], 10) - 1;
+      else mo2 = MONTHS[m[2].toLowerCase().substring(0, 3)];
+      if (mo2 === undefined || mo2 === null || isNaN(mo2) || mo2 < 0 || mo2 > 11) return 0;
+      var off2 = m[7] ? tzOffsetMinutes(m[7].toUpperCase()) : (defaultUtc ? 0 : 540);
+      return Date.UTC(parseInt(m[3], 10), mo2, parseInt(m[1], 10), parseInt(m[4], 10), parseInt(m[5], 10), parseInt(m[6] || '0', 10)) - off2 * 60000;
+    }
+    return 0;
+  }
+
+  function parseRss2JsonDate(s) {
+    var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/);
+    if (!m) return 0;
+    return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), parseInt(m[4], 10), parseInt(m[5], 10), parseInt(m[6], 10));
+  }
+
+  function firstNodeText(node, tags) {
+    for (var i = 0; i < tags.length; i++) {
+      var els;
+      try { els = node.getElementsByTagName(tags[i]); } catch (e) { els = null; }
+      if (els && els.length) {
+        var t = els[0].textContent;
+        if (t === undefined || t === null) t = els[0].text || '';
+        if (t) return t;
+      }
+    }
+    return '';
+  }
+
+  function parseRssRegexFallback(text, sourceName) {
+    var out = [];
+    var chunks = text.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+    for (var i = 0; i < chunks.length; i++) {
+      var c = chunks[i];
+      var tm = c.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      var lm = c.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
+      var dm = c.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || c.match(/<dc:date[^>]*>([\s\S]*?)<\/dc:date>/i);
+      var title = cleanText(tm ? tm[1] : '');
+      var link = cleanText(lm ? lm[1] : '');
+      var d = parseDateStr(dm ? dm[1] : '', false);
+      if (!title || !link || link.indexOf('http') !== 0 || !d) continue;
+      out.push({ s: sourceName, t: title, l: link, d: d, b: title.indexOf('속보') !== -1 ? 1 : 0, g: 0 });
+    }
+    return out;
+  }
+
+  function parseFeedXml(text, sourceName) {
+    var out = [];
+    if (!text) return out;
+    var doc = null;
+    var parseFailed = false;
+    try {
+      var parser = new DOMParser();
+      doc = parser.parseFromString(text, 'text/xml');
+      if (!doc) parseFailed = true;
+      else if (doc.getElementsByTagName('parsererror').length > 0) parseFailed = true;
+      else if (doc.documentElement && String(doc.documentElement.nodeName).toLowerCase() === 'parsererror') parseFailed = true;
+    } catch (e) {
+      parseFailed = true;
+    }
+    if (parseFailed || !doc) return parseRssRegexFallback(text, sourceName);
+
+    var nodes;
+    try { nodes = doc.getElementsByTagName('item'); } catch (e) { nodes = null; }
+    if (!nodes || !nodes.length) {
+      try { nodes = doc.getElementsByTagName('entry'); } catch (e2) { nodes = null; }
+    }
+    if (!nodes) return out;
+    for (var i = 0; i < nodes.length; i++) {
+      var it = nodes[i];
+      var title = cleanText(firstNodeText(it, ['title']));
+      if (!title) continue;
+      var link = cleanText(firstNodeText(it, ['link']));
+      if (!link || link.indexOf('http') !== 0) {
+        var links = it.getElementsByTagName('link');
+        if (links && links.length && links[0].getAttribute) {
+          var href = links[0].getAttribute('href');
+          if (href) link = String(href).replace(/^\s+|\s+$/g, '');
+        }
+      }
+      if (!link || link.indexOf('http') !== 0) continue;
+      var rawDate = firstNodeText(it, ['pubDate', 'dc:date', 'published', 'updated']);
+      var d = parseDateStr(rawDate, false);
+      if (!d) continue;
+      out.push({ s: sourceName, t: title, l: link, d: d, b: title.indexOf('속보') !== -1 ? 1 : 0, g: 0 });
+    }
+    return out;
+  }
+
+  function normTitleKey(t) {
+    var s = String(t || '');
+    s = s.replace(/\[속보\]|\(속보\)|【속보】|<속보>|속보/g, '');
+    s = s.replace(/\s+/g, '');
+    s = s.replace(/[\[\]\(\)\{\}<>「」『』"'“”‘’·…,:;!?~\-–—]/g, '');
+    return s.substring(0, 80);
+  }
+
+  function formatNewsTime(ms) {
+    var d = new Date(ms);
     var now = new Date();
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) {
       return hm;
     }
     return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + hm;
   }
 
-  /* Keep only the headline cards that fully fit the fixed-height news column (tablet/landscape) */
-  function pruneNewsToFit() {
-    if (!window.matchMedia || !window.matchMedia('(min-width: 721px)').matches) return;
-    var grid = document.getElementById('newsGrid');
-    if (!grid) return;
-    var guard = 0;
-    while (grid.children.length > 1 && guard < 30) {
-      var last = grid.lastElementChild;
-      if (last.offsetTop + last.offsetHeight <= grid.clientHeight + 1) break;
-      grid.removeChild(last);
-      guard++;
-    }
-  }
+  /* ---------- News fetching ---------- */
 
-  function renderNews(data, sourceLabel) {
-    if (!data || data.status !== 'ok' || !data.items || !data.items.length) return false;
-    var maxItems = 14;
-    var html = '';
-    var count = 0;
-    for (var i = 0; i < data.items.length && count < maxItems; i++) {
-      var it = data.items[i];
-      var title = (it.title || '').replace(/\s+/g, ' ').trim();
-      var link = it.link || '#';
-      if (!title || link.indexOf('http') !== 0) continue;
-      var isHot = count < 2 || title.indexOf('[속보]') !== -1 || title.indexOf('속보') !== -1;
-      var badge = isHot ? '속보' : '뉴스';
-      var pub = formatNewsTime(it.pubDate);
-      html += '<div class="news-col"><a class="news-item" href="' + esc(link) + '">';
-      html += '<span class="news-meta' + (isHot ? ' hot' : '') + '">' + badge + '</span>';
-      html += '<span class="news-headline">' + esc(title) + '</span>';
-      if (pub) html += '<span class="news-time">' + esc(pub) + '</span>';
-      html += '</a></div>';
-      count++;
+  function fetchOneFeed(f) {
+    var url;
+    if (f.proxy) {
+      url = NEWS_PROXY + f.url;
+    } else {
+      url = f.url + (f.url.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
     }
-    if (count > 0) {
-      lastNewsData = data;
-      lastNewsSrc = sourceLabel;
-      document.getElementById('newsGrid').innerHTML = html;
-      document.getElementById('newsSub').textContent = sourceLabel + ' · 실시간 갱신 ' + timeHM(new Date());
-      pruneNewsToFit();
-      return true;
-    }
-    return false;
-  }
-
-  /* Restore cached snapshots from localStorage */
-  function restoreCache() {
-    try {
-      var w = lsGet('ipad_live_weather', '');
-      if (w) renderWeather(JSON.parse(w));
-      var aq = lsGet('ipad_live_aq', '');
-      if (aq) renderAq(JSON.parse(aq));
-      var nw = lsGet('ipad_live_news', '');
-      if (nw) {
-        var obj = JSON.parse(nw);
-        renderNews(obj.data, obj.src || '연합뉴스');
+    xhrGetText(url, f.proxy ? 20000 : 12000, function(text) {
+      var items = parseFeedXml(text, f.name);
+      if (items.length) {
+        feedStore[f.id] = { items: items, at: new Date().getTime() };
+        onNewsFetchDone(true);
+      } else {
+        onNewsFetchDone(false);
       }
+    }, function() {
+      onNewsFetchDone(false);
+    });
+  }
+
+  function fetchGoogleNews() {
+    var url = RSS2JSON_API + '?rss_url=' + encodeURIComponent(GOOGLE_SOKBO_URL) + '&count=100';
+    xhrGetJson(url, function(data) {
+      var items = [];
+      if (data && data.status === 'ok' && data.items && data.items.length) {
+        for (var i = 0; i < data.items.length; i++) {
+          var raw = data.items[i];
+          var title = cleanText(raw.title || '');
+          var link = String(raw.link || '').replace(/^\s+|\s+$/g, '');
+          if (!title || link.indexOf('http') !== 0) continue;
+          var outlet = '';
+          var idx = title.lastIndexOf(' - ');
+          if (idx > 2) {
+            outlet = title.substring(idx + 3).replace(/^\s+|\s+$/g, '');
+            title = title.substring(0, idx).replace(/^\s+|\s+$/g, '');
+          }
+          title = cleanText(title);
+          var d = parseRss2JsonDate(raw.pubDate);
+          if (!title || !d) continue;
+          items.push({
+            s: outlet || '구글뉴스',
+            t: title,
+            l: link,
+            d: d,
+            b: title.indexOf('속보') !== -1 ? 1 : 0,
+            g: 1
+          });
+        }
+      }
+      if (items.length) {
+        feedStore['google_sokbo'] = { items: items, at: new Date().getTime() };
+        onNewsFetchDone(true);
+      } else {
+        onNewsFetchDone(false);
+      }
+    }, function() {
+      onNewsFetchDone(false);
+    });
+  }
+
+  function onNewsFetchDone(ok) {
+    if (ok) {
+      newsCycleOk++;
+      lastNewsOk = true;
+    }
+    newsPending--;
+    if (newsPending <= 0) {
+      newsSyncing = false;
+      if (newsCycleOk > 0) {
+        rebuildNews();
+      }
+    }
+    finishSyncOne();
+  }
+
+  function startNewsCycle(full) {
+    if (newsSyncing) return;
+    var feeds = [];
+    var i, f, due;
+    for (i = 0; i < NEWS_FEEDS.length; i++) {
+      f = NEWS_FEEDS[i];
+      due = false;
+      if (full) due = true;
+      else if (f.tier === 1) due = true;
+      else if (f.tier === 2 && newsCycleIndex % 5 === 0) due = true;
+      else if (f.tier === 3 && newsCycleIndex % 15 === 0) due = true;
+      if (due) feeds.push(f);
+    }
+    var googleDue = full || newsCycleIndex % 5 === 0;
+    var pending = feeds.length + (googleDue ? 1 : 0);
+    if (pending === 0) return;
+    newsSyncing = true;
+    newsPending = pending;
+    newsCycleOk = 0;
+    lastNewsCycleAt = new Date().getTime();
+    syncingCount += pending;
+    setNetStatus('syncing', '속보 갱신 중...');
+    for (i = 0; i < feeds.length; i++) {
+      fetchOneFeed(feeds[i]);
+    }
+    if (googleDue) fetchGoogleNews();
+  }
+
+  /* ---------- News merge / render ---------- */
+
+  function rebuildNews() {
+    var nowMs = new Date().getTime();
+    var cutoff = nowMs - NEWS_MAX_AGE_MS;
+    var futureLimit = nowMs + 3600000;
+    var raw = [];
+    var id, arr, i, j, it;
+    for (id in feedStore) {
+      if (!feedStore.hasOwnProperty(id)) continue;
+      arr = feedStore[id].items;
+      for (i = 0; i < arr.length; i++) {
+        it = arr[i];
+        if (it.d >= cutoff && it.d <= futureLimit) raw.push(it);
+      }
+    }
+    raw.sort(function(a, b) { return b.d - a.d; });
+
+    var map = {};
+    var uniq = [];
+    for (i = 0; i < raw.length; i++) {
+      it = raw[i];
+      var key = normTitleKey(it.t);
+      if (!key) continue;
+      if (!map[key]) {
+        map[key] = it;
+        uniq.push(it);
+      } else {
+        var prev = map[key];
+        var better = false;
+        if (!it.g && prev.g) better = true;
+        else if (it.g === prev.g && it.d > prev.d) better = true;
+        if (better) {
+          map[key] = it;
+          for (j = 0; j < uniq.length; j++) {
+            if (uniq[j] === prev) { uniq[j] = it; break; }
+          }
+        }
+      }
+    }
+    uniq.sort(function(a, b) { return b.d - a.d; });
+
+    var brk = [];
+    var gen = [];
+    var outlets = {};
+    var outletCount = 0;
+    for (i = 0; i < uniq.length; i++) {
+      var u = uniq[i];
+      if (u.b) brk.push(u); else gen.push(u);
+      if (u.s && !outlets[u.s]) { outlets[u.s] = 1; outletCount++; }
+    }
+    currentBreaking = brk;
+    currentGeneral = gen;
+    currentTotal = uniq.length;
+    currentOutlets = outletCount;
+    updateViewList();
+    updateNewsSub();
+
+    var sig = brk.length + '|' + gen.length + '|' + outletCount + '|' +
+      (brk.length ? (brk[0].d + '|' + brk[0].l) : '') + '|' +
+      (gen.length ? (gen[0].d + '|' + gen[0].l) : '');
+    if (sig !== lastNewsSig) {
+      lastNewsSig = sig;
+      renderNewsPreserve();
+    }
+    saveNewsCache();
+  }
+
+  function updateViewList() {
+    if (newsViewMode === 'breaking') currentViewList = currentBreaking;
+    else currentViewList = currentBreaking.concat(currentGeneral);
+  }
+
+  function updateNewsSub() {
+    var txt = '속보 ' + commaNum(currentBreaking.length) + '건 · 전체 ' + commaNum(currentTotal) + '건';
+    if (currentOutlets > 0) txt += ' · ' + currentOutlets + '곳';
+    txt += ' · 2분 자동 갱신';
+    var el = document.getElementById('newsSub');
+    if (el) el.textContent = txt;
+  }
+
+  function appendNewsBatch(minCount) {
+    var listEl = document.getElementById('newsList');
+    var target = newsShown + NEWS_BATCH;
+    if (minCount && minCount > target) target = minCount;
+    if (target > currentViewList.length) target = currentViewList.length;
+    if (target <= newsShown) return false;
+    var html = '';
+    for (var i = newsShown; i < target; i++) {
+      var it = currentViewList[i];
+      var hm = formatNewsTime(it.d);
+      html += '<a class="news-item" href="' + esc(it.l) + '">' +
+        '<div class="news-top">' +
+        (it.b ? '<span class="news-meta hot">속보</span>' : '<span class="news-meta">뉴스</span>') +
+        '<span class="news-src">' + esc(it.s || '') + '</span>' +
+        '<span class="news-time">' + esc(hm) + '</span>' +
+        '</div>' +
+        '<div class="news-headline">' + esc(it.t) + '</div>' +
+        '</a>';
+    }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    while (tmp.firstChild) {
+      listEl.appendChild(tmp.firstChild);
+    }
+    newsShown = target;
+    return true;
+  }
+
+  function resetNewsList() {
+    var listEl = document.getElementById('newsList');
+    newsShown = 0;
+    listEl.innerHTML = '';
+    if (!currentViewList.length) {
+      listEl.innerHTML = '<div class="news-empty">표시할 뉴스가 없습니다</div>';
+      return;
+    }
+    appendNewsBatch();
+    listEl.scrollTop = 0;
+  }
+
+  function renderNewsPreserve() {
+    var listEl = document.getElementById('newsList');
+    var st = listEl.scrollTop;
+    var keep = newsShown > NEWS_BATCH ? newsShown : NEWS_BATCH;
+    newsShown = 0;
+    listEl.innerHTML = '';
+    if (!currentViewList.length) {
+      listEl.innerHTML = '<div class="news-empty">표시할 뉴스가 없습니다</div>';
+      return;
+    }
+    appendNewsBatch(keep);
+    listEl.scrollTop = st;
+  }
+
+  function applyNewsModeUI() {
+    document.getElementById('chipBreaking').className = 'chip-btn' + (newsViewMode === 'breaking' ? ' active' : '');
+    document.getElementById('chipAll').className = 'chip-btn' + (newsViewMode === 'all' ? ' active' : '');
+    updateNewsSub();
+  }
+
+  function setNewsMode(mode) {
+    if (mode !== 'breaking' && mode !== 'all') return;
+    if (newsViewMode === mode) return;
+    newsViewMode = mode;
+    lsSet(NEWS_MODE_KEY, mode);
+    applyNewsModeUI();
+    updateViewList();
+    resetNewsList();
+  }
+
+  function saveNewsCache() {
+    try {
+      var items = [];
+      var i;
+      for (i = 0; i < currentBreaking.length && i < 300; i++) items.push(currentBreaking[i]);
+      for (i = 0; i < currentGeneral.length && i < 300; i++) items.push(currentGeneral[i]);
+      lsSet(NEWS_CACHE_KEY, JSON.stringify({
+        at: new Date().getTime(),
+        total: currentTotal,
+        outlets: currentOutlets,
+        items: items
+      }));
     } catch (e) {}
   }
+
+  function restoreNewsCache() {
+    var raw = lsGet(NEWS_CACHE_KEY, '');
+    if (!raw) return false;
+    try {
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.items || !obj.items.length) return false;
+      var brk = [];
+      var gen = [];
+      var outlets = {};
+      var oc = 0;
+      for (var i = 0; i < obj.items.length; i++) {
+        var it = obj.items[i];
+        if (!it || !it.t || !it.l || !it.d) continue;
+        if (it.b) brk.push(it); else gen.push(it);
+        if (it.s && !outlets[it.s]) { outlets[it.s] = 1; oc++; }
+      }
+      brk.sort(function(a, b) { return b.d - a.d; });
+      gen.sort(function(a, b) { return b.d - a.d; });
+      currentBreaking = brk;
+      currentGeneral = gen;
+      currentTotal = obj.total || (brk.length + gen.length);
+      currentOutlets = obj.outlets || oc;
+      updateViewList();
+      updateNewsSub();
+      resetNewsList();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ---------- Sync coordination ---------- */
 
   function finishSyncOne() {
     syncingCount--;
@@ -1265,110 +1901,133 @@
   }
 
   function fetchWeatherAndAq() {
+    if (weatherSyncing) return;
+    weatherSyncing = true;
+    weatherPending = 2;
+    lastWeatherAt = new Date().getTime();
     syncingCount += 2;
     setNetStatus('syncing', '갱신 중...');
+
     xhrGetJson(WEATHER_URL, function(data) {
       lastWeatherOk = true;
       lsSet('ipad_live_weather', JSON.stringify(data));
       renderWeather(data);
+      weatherPending--;
+      if (weatherPending <= 0) weatherSyncing = false;
       finishSyncOne();
     }, function() {
+      weatherPending--;
+      if (weatherPending <= 0) weatherSyncing = false;
       finishSyncOne();
     });
 
     xhrGetJson(AQ_URL, function(data) {
       lsSet('ipad_live_aq', JSON.stringify(data));
       renderAq(data);
+      weatherPending--;
+      if (weatherPending <= 0) weatherSyncing = false;
       finishSyncOne();
     }, function() {
+      weatherPending--;
+      if (weatherPending <= 0) weatherSyncing = false;
       finishSyncOne();
     });
   }
 
-  function fetchNews() {
-    syncingCount++;
-    setNetStatus('syncing', '속보 갱신 중...');
-    xhrGetJson(NEWS_YNA_URL, function(data) {
-      if (renderNews(data, '연합뉴스')) {
-        lastNewsOk = true;
-        lsSet('ipad_live_news', JSON.stringify({ src: '연합뉴스', data: data }));
-        finishSyncOne();
-        return;
-      }
-      xhrGetJson(NEWS_GOOGLE_URL, function(gData) {
-        if (renderNews(gData, '구글 뉴스')) {
-          lastNewsOk = true;
-          lsSet('ipad_live_news', JSON.stringify({ src: '구글 뉴스', data: gData }));
-        }
-        finishSyncOne();
-      }, finishSyncOne);
-    }, function() {
-      xhrGetJson(NEWS_GOOGLE_URL, function(gData) {
-        if (renderNews(gData, '구글 뉴스')) {
-          lastNewsOk = true;
-          lsSet('ipad_live_news', JSON.stringify({ src: '구글 뉴스', data: gData }));
-        }
-        finishSyncOne();
-      }, finishSyncOne);
-    });
-  }
-
-  function refreshAll() {
-    if (syncingCount > 0) return;
-    lastWeatherOk = false;
-    lastNewsOk = false;
+  function refreshAll(fullNews) {
+    if (syncingCount === 0) {
+      lastWeatherOk = false;
+      lastNewsOk = false;
+    }
     fetchWeatherAndAq();
-    fetchNews();
+    startNewsCycle(fullNews === true);
   }
 
   function ensureRetryLoop() {
     if (retryTimer) return;
     retryTimer = setInterval(function() {
-      if (syncingCount === 0) refreshAll();
+      if (syncingCount === 0) refreshAll(false);
     }, 10000);
   }
 
   document.getElementById('btnRefresh').onclick = function() {
-    refreshAll();
+    refreshAll(true);
   };
 
   /* Tethering / Network events */
   window.addEventListener('online', function() {
     setNetStatus('syncing', '테더링 연결 감지! 갱신 중...');
-    setTimeout(refreshAll, 300);
+    setTimeout(function() { refreshAll(true); }, 300);
   });
   window.addEventListener('offline', function() {
     setNetStatus('offline', '테더링 끊김 (마지막 정보 표시)');
     ensureRetryLoop();
   });
   document.addEventListener('visibilitychange', function() {
-    if (!document.hidden) refreshAll();
+    if (document.hidden) return;
+    var nowMs = new Date().getTime();
+    if (!weatherSyncing && nowMs - lastWeatherAt > 60000) fetchWeatherAndAq();
+    if (!newsSyncing && nowMs - lastNewsCycleAt > 60000) {
+      newsCycleIndex++;
+      startNewsCycle(false);
+    }
+  });
+  window.addEventListener('pageshow', function() {
+    var nowMs = new Date().getTime();
+    if (nowMs - lastNewsCycleAt > 60000) {
+      newsCycleIndex++;
+      refreshAll(false);
+    }
   });
 
-  /* Re-fit the news list when the screen size or orientation changes */
-  function refitNews() {
-    if (newsResizeTimer) clearTimeout(newsResizeTimer);
-    newsResizeTimer = setTimeout(function() {
-      if (lastNewsData) renderNews(lastNewsData, lastNewsSrc);
-    }, 200);
-  }
-  window.addEventListener('resize', refitNews);
-  window.addEventListener('orientationchange', refitNews);
-  window.addEventListener('pageshow', function() {
-    refreshAll();
+  /* Chips */
+  document.getElementById('chipBreaking').onclick = function() { setNewsMode('breaking'); };
+  document.getElementById('chipAll').onclick = function() { setNewsMode('all'); };
+
+  /* Lazy append on scroll (inside the news card on wide screens, window scroll on phones) */
+  var newsListEl = document.getElementById('newsList');
+  newsListEl.addEventListener('scroll', function() {
+    if (newsListEl.scrollTop + newsListEl.clientHeight >= newsListEl.scrollHeight - 320) {
+      appendNewsBatch();
+    }
   });
+  window.addEventListener('scroll', function() {
+    if (window.innerWidth > 720) return;
+    var docEl = document.documentElement;
+    var scrollTop = window.pageYOffset || docEl.scrollTop || 0;
+    if (scrollTop + window.innerHeight >= docEl.scrollHeight - 500) {
+      appendNewsBatch();
+    }
+  });
+
+  /* Restore cached snapshots from localStorage */
+  function restoreCache() {
+    try {
+      var w = lsGet('ipad_live_weather', '');
+      if (w) renderWeather(JSON.parse(w));
+      var aq = lsGet('ipad_live_aq', '');
+      if (aq) renderAq(JSON.parse(aq));
+    } catch (e) {}
+    restoreNewsCache();
+    applyNewsModeUI();
+  }
 
   /* Boot */
   restoreCache();
-  refreshAll();
+  refreshAll(true);
 
   /* Periodic live polling while tethered */
   setInterval(function() {
-    if (navigator.onLine !== false) fetchNews();
-  }, 120000); // 뉴스: 2분마다 실시간 갱신
+    if (document.hidden) return;
+    if (navigator.onLine === false) return;
+    newsCycleIndex++;
+    startNewsCycle(false);
+  }, 120000); // 뉴스: 2분마다 실시간 갱신 (2분마다 핵심 피드, 10분마다 전체 피드)
 
   setInterval(function() {
-    if (navigator.onLine !== false) fetchWeatherAndAq();
+    if (document.hidden) return;
+    if (navigator.onLine === false) return;
+    fetchWeatherAndAq();
   }, 600000); // 날씨·대기: 10분마다 갱신
 })();
 </script>
