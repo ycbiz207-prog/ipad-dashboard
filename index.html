@@ -362,9 +362,35 @@
       top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: 146px;
       box-sizing: border-box;
       padding: 0;
+      margin: 0;
+      overflow: hidden;
+      display: block;
+    }
+    /* Idiom card: fixed bar above the vocab card (66 + 6 + 66 + 8 = 146px) */
+    .col-news .card.idiom-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 72px;
+      height: 66px;
+      box-sizing: border-box;
+      padding: 7px 14px;
+      margin: 0;
+      overflow: hidden;
+      display: block;
+    }
+    /* Vocab card: fixed bar at the bottom of the right column */
+    .col-news .card.vocab-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 66px;
+      box-sizing: border-box;
+      padding: 7px 14px;
       margin: 0;
       overflow: hidden;
       display: block;
@@ -1115,6 +1141,118 @@
     text-align: center;
   }
 
+  /* Rotating idiom & English vocab bars */
+  .idiom-card, .vocab-card {
+    padding: 10px 14px;
+    overflow: hidden;
+  }
+  .idiom-inner, .vocab-inner {
+    display: block;
+    -webkit-transition: opacity 0.26s ease;
+    transition: opacity 0.26s ease;
+  }
+  .idiom-top, .vocab-top {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    -webkit-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+    margin-bottom: 3px;
+  }
+  .idiom-title, .vocab-title {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .idiom-hanja {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-right: 10px;
+    white-space: nowrap;
+  }
+  .idiom-reading {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .idiom-meta, .vocab-meta {
+    font-size: 10.5px;
+    color: var(--quiet);
+    white-space: nowrap;
+    padding-left: 8px;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .idiom-meaning {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vocab-word {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    margin-right: 10px;
+    white-space: nowrap;
+  }
+  .vocab-pron {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .vocab-bottom {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+  }
+  .vocab-pos {
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--accent);
+    background: var(--fill);
+    border-radius: 5px;
+    padding: 0 6px;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .vocab-meaning {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* Focus mode */
   .focus-overlay {
     display: none;
@@ -1279,6 +1417,35 @@
         </div>
         <div class="news-list" id="newsList">
           <div class="news-empty">속보를 불러오는 중...</div>
+        </div>
+      </div>
+
+      <div class="card idiom-card" id="idiomCard">
+        <div class="idiom-inner" id="idiomInner">
+          <div class="idiom-top">
+            <div class="idiom-title">
+              <span class="idiom-hanja" id="idiomHanja">溫故知新</span>
+              <span class="idiom-reading" id="idiomReading">온고지신</span>
+            </div>
+            <div class="idiom-meta" id="idiomMeta">사자성어 1/60 · 5분마다</div>
+          </div>
+          <div class="idiom-meaning" id="idiomMeaning">옛것을 익혀 새것을 안다</div>
+        </div>
+      </div>
+
+      <div class="card vocab-card" id="vocabCard">
+        <div class="vocab-inner" id="vocabInner">
+          <div class="vocab-top">
+            <div class="vocab-title">
+              <span class="vocab-word" id="vocabWord">achieve</span>
+              <span class="vocab-pron" id="vocabPron">어치브</span>
+            </div>
+            <div class="vocab-meta" id="vocabMeta">영단어 1/80 · 5분마다</div>
+          </div>
+          <div class="vocab-bottom">
+            <span class="vocab-pos" id="vocabPos">동</span>
+            <span class="vocab-meaning" id="vocabMeaning">성취하다, 이루다</span>
+          </div>
         </div>
       </div>
     </div>
@@ -2418,6 +2585,211 @@
       appendNewsBatch();
     }
   });
+
+  /* ---------- Rotating four-character idioms (auto, every 5 min) ---------- */
+  var IDIOMS = [
+    ['溫故知新', '온고지신', '옛것을 익혀 새것을 안다'],
+    ['苦盡甘來', '고진감래', '고생 끝에 즐거움이 온다'],
+    ['塞翁之馬', '새옹지마', '인생의 길흉화복은 예측하기 어렵다'],
+    ['臥薪嘗膽', '와신상담', '뜻을 이루기 위해 고생을 참으며 노력한다'],
+    ['破竹之勢', '파죽지세', '거침없이 몰아붙이는 강한 기세'],
+    ['易地思之', '역지사지', '처지를 바꾸어 상대의 입장에서 생각한다'],
+    ['愚公移山', '우공이산', '끊임없이 노력하면 큰일도 이룰 수 있다'],
+    ['事必歸正', '사필귀정', '모든 일은 결국 바른 이치대로 돌아간다'],
+    ['一石二鳥', '일석이조', '한 가지 일로 두 가지 이익을 얻는다'],
+    ['起死回生', '기사회생', '죽을 위기에 처했다가 다시 살아난다'],
+    ['轉禍爲福', '전화위복', '재앙이 바뀌어 오히려 복이 된다'],
+    ['大器晩成', '대기만성', '큰 그릇은 늦게 이루어진다'],
+    ['有備無患', '유비무환', '미리 준비하면 근심이 없다'],
+    ['知彼知己', '지피지기', '상대를 알고 나를 알면 싸움에서 이긴다'],
+    ['百戰百勝', '백전백승', '싸울 때마다 다 이긴다'],
+    ['三顧草廬', '삼고초려', '인재를 맞이하려고 여러 번 찾아간다'],
+    ['守株待兔', '수주대토', '요행만 바라며 어리석게 기다린다'],
+    ['畫蛇添足', '화사첨족', '쓸데없는 것을 덧붙여 도리어 해친다'],
+    ['畫龍點睛', '화룡점정', '가장 중요한 부분을 마무리한다'],
+    ['狐假虎威', '호가호위', '남의 힘을 빌려 위세를 부린다'],
+    ['漁夫之利', '어부지리', '둘이 싸우는 틈에 제삼자가 이득을 본다'],
+    ['管鮑之交', '관포지교', '서로 깊이 이해하는 참된 우정'],
+    ['朝三暮四', '조삼모사', '눈앞의 이익에 속아 넘어간다'],
+    ['自暴自棄', '자포자기', '스스로 자신을 버리고 포기한다'],
+    ['阿鼻叫喚', '아비규환', '여러 사람이 참혹한 고통을 겪는 처지'],
+    ['泰山北斗', '태산북두', '세상 사람들이 우러러보는 큰 인물'],
+    ['九牛一毛', '구우일모', '많은 것 가운데 아주 적은 하나'],
+    ['滄海一粟', '창해일속', '넓은 바다의 좁쌀 한 알처럼 작은 존재'],
+    ['疾風勁草', '질풍경초', '어려운 때일수록 굳은 의지가 드러난다'],
+    ['百折不屈', '백절불굴', '여러 번 꺾여도 굽히지 않는다'],
+    ['初志一貫', '초지일관', '처음 품은 뜻을 끝까지 밀고 나간다'],
+    ['有始有終', '유시유종', '시작한 일은 끝까지 마친다'],
+    ['一網打盡', '일망타진', '한 번 그물을 쳐 모두 잡는다'],
+    ['四面楚歌', '사면초가', '사방에서 적에게 둘러싸여 고립된다'],
+    ['背水之陣', '배수지진', '물을 등지고 진을 쳐 물러설 곳 없이 싸운다'],
+    ['肝膽相照', '간담상조', '서로 마음을 터놓고 친하게 지낸다'],
+    ['同床異夢', '동상이몽', '겉으로 함께하면서 속뜻은 서로 다르다'],
+    ['異口同聲', '이구동성', '여러 사람이 입을 모아 같은 말을 한다'],
+    ['以心傳心', '이심전심', '말이 아닌 마음으로 통한다'],
+    ['言行一致', '언행일치', '말과 행동이 서로 같다'],
+    ['前代未聞', '전대미문', '이전에는 들어 보지 못한 일'],
+    ['空前絶後', '공전절후', '전에도 없고 뒤에도 없을 만큼 뛰어나다'],
+    ['千載一遇', '천재일우', '천 년에 한 번 만날까 말까 한 기회'],
+    ['切齒腐心', '절치부심', '몹시 분하여 이를 갈며 속을 썩인다'],
+    ['雪上加霜', '설상가상', '어려운 일에 또 다른 어려움이 겹친다'],
+    ['同苦同樂', '동고동락', '괴로움과 즐거움을 함께 나눈다'],
+    ['和而不同', '화이부동', '남과 화합하되 무조건 따르지 않는다'],
+    ['一諾千金', '일낙천금', '한 번 승낙한 말은 천금처럼 무겁다'],
+    ['結草報恩', '결초보은', '은혜를 잊지 않고 반드시 갚는다'],
+    ['烏飛梨落', '오비이락', '까마귀 날자 배 떨어진다, 억울한 누명'],
+    ['糟糠之妻', '조강지처', '고생을 함께 겪은 아내'],
+    ['錦上添花', '금상첨화', '좋은 일에 좋은 일이 더해진다'],
+    ['靑出於藍', '청출어람', '제자가 스승보다 뛰어나다'],
+    ['逆耳忠言', '역이충언', '귀에 거슬려도 진실한 충고'],
+    ['良藥苦口', '양약고구', '좋은 약은 입에 쓰다'],
+    ['先見之明', '선견지명', '앞일을 미리 내다보는 밝은 눈'],
+    ['電光石火', '전광석화', '행동이나 변화가 아주 빠르다'],
+    ['風前燈火', '풍전등화', '바람 앞의 등불처럼 위태롭다'],
+    ['千鈞一髮', '천균일발', '아주 위급한 순간'],
+    ['一刻千金', '일각천금', '짧은 시간도 천금같이 소중하다']
+  ];
+  var IDIOM_INTERVAL = 300000; /* 5 minutes */
+  var idiomIndex = Math.floor(Math.random() * IDIOMS.length);
+  var idiomFadeTimer = null;
+
+  function paintIdiom(idx) {
+    var it = IDIOMS[idx];
+    document.getElementById('idiomHanja').textContent = it[0];
+    document.getElementById('idiomReading').textContent = it[1];
+    document.getElementById('idiomMeaning').textContent = it[2];
+    document.getElementById('idiomMeta').textContent = '사자성어 ' + (idx + 1) + '/' + IDIOMS.length + ' · 5분마다';
+  }
+
+  function rotateIdiom() {
+    idiomIndex = (idiomIndex + 1) % IDIOMS.length;
+    var inner = document.getElementById('idiomInner');
+    inner.style.opacity = '0';
+    if (idiomFadeTimer) clearTimeout(idiomFadeTimer);
+    idiomFadeTimer = setTimeout(function() {
+      idiomFadeTimer = null;
+      paintIdiom(idiomIndex);
+      inner.style.opacity = '1';
+    }, 260);
+  }
+
+  paintIdiom(idiomIndex);
+  setInterval(rotateIdiom, IDIOM_INTERVAL);
+
+  /* ---------- Rotating middle-school English vocab (auto, every 5 min, 2.5 min offset) ---------- */
+  var VOCAB = [
+    ['achieve', '어치브', '동', '성취하다, 이루다'],
+    ['benefit', '베너핏', '명/동', '혜택, 이익 / 이롭게 하다'],
+    ['curious', '큐리어스', '형', '호기심 많은, 궁금한'],
+    ['decision', '디시전', '명', '결정, 결단'],
+    ['effort', '에퍼트', '명', '노력, 수고'],
+    ['familiar', '퍼밀리어', '형', '익숙한, 친숙한'],
+    ['ability', '어빌리티', '명', '능력, 재능'],
+    ['accept', '억셉트', '동', '받아들이다, 수락하다'],
+    ['advice', '어드바이스', '명', '충고, 조언'],
+    ['afraid', '어프레이드', '형', '두려워하는, 무서워하는'],
+    ['agree', '어그리', '동', '동의하다, 찬성하다'],
+    ['allow', '얼라우', '동', '허락하다, 허용하다'],
+    ['ancient', '에인션트', '형', '고대의, 아주 오래된'],
+    ['appear', '어피어', '동', '나타나다, 보이다'],
+    ['attention', '어텐션', '명', '주의, 관심'],
+    ['average', '애버리지', '명/형', '평균(의), 보통의'],
+    ['balance', '밸런스', '명', '균형, 저울'],
+    ['borrow', '바로우', '동', '빌리다 (빌려 오다)'],
+    ['brave', '브레이브', '형', '용감한'],
+    ['celebrate', '셀러브레이트', '동', '축하하다'],
+    ['certain', '서튼', '형', '확실한, 어떤'],
+    ['challenge', '챌린지', '명/동', '도전(하다)'],
+    ['character', '캐릭터', '명', '성격, 인물, 글자'],
+    ['choose', '츄즈', '동', '고르다, 선택하다'],
+    ['climate', '클라이밋', '명', '기후'],
+    ['collect', '컬렉트', '동', '모으다, 수집하다'],
+    ['comfortable', '컴퍼터블', '형', '편안한, 안락한'],
+    ['communicate', '커뮤니케이트', '동', '의사소통하다'],
+    ['compare', '컴페어', '동', '비교하다'],
+    ['complete', '컴플리트', '형/동', '완전한 / 완성하다'],
+    ['confident', '컨피던트', '형', '자신감 있는, 확신하는'],
+    ['consider', '컨시더', '동', '고려하다, 여기다'],
+    ['continue', '컨티뉴', '동', '계속하다'],
+    ['courage', '커리지', '명', '용기'],
+    ['create', '크리에이트', '동', '창조하다, 만들다'],
+    ['culture', '컬처', '명', '문화'],
+    ['dangerous', '데인저러스', '형', '위험한'],
+    ['decrease', '디크리스', '동/명', '줄다, 감소(하다)'],
+    ['describe', '디스크라이브', '동', '묘사하다, 설명하다'],
+    ['develop', '디벨럽', '동', '발달하다, 개발하다'],
+    ['difference', '디퍼런스', '명', '차이, 다름'],
+    ['difficult', '디피컬트', '형', '어려운'],
+    ['direction', '디렉션', '명', '방향, 지시'],
+    ['discover', '디스커버', '동', '발견하다, 알아내다'],
+    ['disease', '디지즈', '명', '질병, 병'],
+    ['divide', '디바이드', '동', '나누다, 분배하다'],
+    ['education', '에듀케이션', '명', '교육'],
+    ['encourage', '인커리지', '동', '격려하다, 장려하다'],
+    ['environment', '인바이런먼트', '명', '환경'],
+    ['especially', '이스페셜리', '부', '특히, 각별히'],
+    ['example', '이그잼플', '명', '예, 보기'],
+    ['experience', '익스피리언스', '명/동', '경험(하다)'],
+    ['explain', '익스플레인', '동', '설명하다'],
+    ['express', '익스프레스', '동/형', '표현하다 / 급행의'],
+    ['favorite', '페이버릿', '형/명', '가장 좋아하는 / 최애'],
+    ['foreign', '포린', '형', '외국의, 낯선'],
+    ['friendly', '프렌들리', '형', '친근한, 다정한'],
+    ['future', '퓨처', '명/형', '미래(의)'],
+    ['generous', '제너러스', '형', '관대한, 너그러운'],
+    ['gradually', '그래주얼리', '부', '점차, 서서히'],
+    ['habit', '해빗', '명', '습관, 버릇'],
+    ['health', '헬스', '명', '건강'],
+    ['honest', '어니스트', '형', '정직한, 솔직한'],
+    ['imagine', '이매진', '동', '상상하다'],
+    ['improve', '임프루브', '동', '향상시키다, 개선하다'],
+    ['include', '인클루드', '동', '포함하다'],
+    ['increase', '인크리스', '동/명', '늘다, 증가(하다)'],
+    ['influence', '인플루언스', '명/동', '영향(을 주다)'],
+    ['information', '인포메이션', '명', '정보'],
+    ['instead', '인스테드', '부', '대신에, 그 대신'],
+    ['introduce', '인트러듀스', '동', '소개하다'],
+    ['knowledge', '날리지', '명', '지식'],
+    ['language', '랭귀지', '명', '언어'],
+    ['medicine', '메디신', '명', '약, 의학'],
+    ['necessary', '네서세리', '형', '필요한, 필수의'],
+    ['opinion', '어피니언', '명', '의견, 견해'],
+    ['opportunity', '아퍼튜니티', '명', '기회'],
+    ['patient', '페이션트', '명/형', '환자 / 참을성 있는'],
+    ['protect', '프러텍트', '동', '보호하다'],
+    ['vocabulary', '보캐뷸러리', '명', '어휘, 단어장']
+  ];
+  var VOCAB_INTERVAL = 300000; /* 5 minutes */
+  var VOCAB_FIRST_DELAY = 150000; /* 2.5 min offset so the two bars never change together */
+  var vocabIndex = Math.floor(Math.random() * VOCAB.length);
+  var vocabFadeTimer = null;
+
+  function paintVocab(idx) {
+    var it = VOCAB[idx];
+    document.getElementById('vocabWord').textContent = it[0];
+    document.getElementById('vocabPron').textContent = it[1];
+    document.getElementById('vocabPos').textContent = it[2];
+    document.getElementById('vocabMeaning').textContent = it[3];
+    document.getElementById('vocabMeta').textContent = '영단어 ' + (idx + 1) + '/' + VOCAB.length + ' · 5분마다';
+  }
+
+  function rotateVocab() {
+    vocabIndex = (vocabIndex + 1) % VOCAB.length;
+    var inner = document.getElementById('vocabInner');
+    inner.style.opacity = '0';
+    if (vocabFadeTimer) clearTimeout(vocabFadeTimer);
+    vocabFadeTimer = setTimeout(function() {
+      vocabFadeTimer = null;
+      paintVocab(vocabIndex);
+      inner.style.opacity = '1';
+    }, 260);
+  }
+
+  paintVocab(vocabIndex);
+  setTimeout(function() {
+    rotateVocab();
+    setInterval(rotateVocab, VOCAB_INTERVAL);
+  }, VOCAB_FIRST_DELAY);
 
   /* Restore cached snapshots from localStorage */
   function restoreCache() {
