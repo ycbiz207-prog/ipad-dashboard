@@ -5228,10 +5228,61 @@
     applyNewsModeUI();
   }
 
+  /* Auto reload once a day after 04:30 (local time)
+     - Saves today's date BEFORE navigating and verifies it was stored, so
+       private mode / storage failure can never cause a reload loop.
+     - Waits while offline (navigator.onLine === false) and retries when online. */
+  var AUTO_RELOAD_KEY = 'ipad_dash_last_reload';
+  var AUTO_RELOAD_MINUTES = 4 * 60 + 30; /* 04:30 */
+  var autoReloadTriggered = false;
+
+  function autoReloadTodayKey(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function autoReloadUrl() {
+    var u = String(window.location.href);
+    var q = u.indexOf('?');
+    if (q >= 0) u = u.substring(0, q);
+    var h = u.indexOf('#');
+    if (h >= 0) u = u.substring(0, h);
+    return u + '?_t=' + new Date().getTime();
+  }
+
+  function checkAutoReload() {
+    if (autoReloadTriggered) return true;
+    try {
+      if (document.hidden) return false;
+      if (navigator.onLine === false) return false;
+      var now = new Date();
+      if (now.getHours() * 60 + now.getMinutes() < AUTO_RELOAD_MINUTES) return false;
+      var today = autoReloadTodayKey(now);
+      if (lsGet(AUTO_RELOAD_KEY, '') === today) return false;
+      lsSet(AUTO_RELOAD_KEY, today);
+      if (lsGet(AUTO_RELOAD_KEY, '') !== today) return false; /* storage blocked: never reload */
+      autoReloadTriggered = true;
+      window.location.replace(autoReloadUrl());
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   /* Boot */
-  fillStaticIcons();
-  restoreCache();
-  refreshAll(true);
+  var autoReloading = checkAutoReload();
+  if (!autoReloading) {
+    fillStaticIcons();
+    restoreCache();
+    refreshAll(true);
+  }
+
+  /* Re-check every minute, and as soon as the page becomes visible or online */
+  setInterval(checkAutoReload, 60000);
+  window.addEventListener('online', checkAutoReload);
+  window.addEventListener('pageshow', checkAutoReload);
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) checkAutoReload();
+  });
 
   /* Periodic live polling while tethered */
   setInterval(function() {
